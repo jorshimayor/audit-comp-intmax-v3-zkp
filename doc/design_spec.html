@@ -1,0 +1,1486 @@
+<!DOCTYPE html><html><head>
+      <title>design_spec</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+      
+      
+      
+      <script>if(!Object.groupBy){Object.groupBy=function(e,t){var r=Object.create(null);for(var i=0;i<e.length;i++){var k=t(e[i],i);if(typeof k!=="symbol"){k=String(k)}if(!(k in r)){r[k]=[]}r[k].push(e[i])}return r}}if(!URL.canParse){URL.canParse=function(e){try{return new URL(e,arguments[1]),!0}catch(t){return!1}}}</script><script src="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js"></script>
+      
+      
+      
+      
+      <style>
+      code[class*=language-],pre[class*=language-]{color:#a9b7c6;font-family:Consolas,Monaco,'Andale Mono',monospace;direction:ltr;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;line-height:1.5;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}code[class*=language-] ::-moz-selection,code[class*=language-]::-moz-selection,pre[class*=language-] ::-moz-selection,pre[class*=language-]::-moz-selection{color:inherit;background:rgba(33,66,131,.85)}code[class*=language-] ::selection,code[class*=language-]::selection,pre[class*=language-] ::selection,pre[class*=language-]::selection{color:inherit;background:rgba(33,66,131,.85)}pre[class*=language-]{padding:1em;margin:.5em 0;overflow:auto}:not(pre)>code[class*=language-],pre[class*=language-]{background:#2b2b2b}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em}.token.cdata,.token.comment,.token.prolog{color:grey}.token.atrule,.token.boolean,.token.delimiter,.token.important,.token.keyword,.token.selector{color:#cc7832}.token.attr-name,.token.operator,.token.punctuation{color:#a9b7c6}.token.builtin,.token.doctype,.token.tag,.token.tag .punctuation{color:#e8bf6a}.token.entity,.token.number,.token.symbol{color:#6897bb}.token.constant,.token.property,.token.variable{color:#9876aa}.token.char,.token.string{color:#6a8759}.token.attr-value,.token.attr-value .punctuation{color:#a5c261}.token.attr-value .punctuation:first-child{color:#a9b7c6}.token.url{color:#287bde;text-decoration:underline}.token.function{color:#ffc66d}.token.regex{background:#364135}.token.bold{font-weight:700}.token.italic{font-style:italic}.token.inserted{background:#294436}.token.deleted{background:#484a4a}code.language-css .token.property,code.language-css .token.property+.token.punctuation{color:#a9b7c6}code.language-css .token.id{color:#ffc66d}code.language-css .token.selector>.token.attribute,code.language-css .token.selector>.token.class,code.language-css .token.selector>.token.pseudo-class,code.language-css .token.selector>.token.pseudo-element{color:#ffc66d}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}body{font-size:16px;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;background:#363b40;color:#b8bfc6;fill:currentColor;font-style:normal;line-height:1.625rem;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}body hr{height:2px;border:0;margin:50px 0!important}body h1,body h2,body h3,body h4,body h5,body h6{font-family:'Lucida Grande',Corbal,Georgia,serif;font-weight:400;clear:both;-ms-word-wrap:break-word;word-wrap:break-word;margin:0;padding:0}body h1{font-size:2.25rem;line-height:2.5rem;margin-bottom:1.5rem;letter-spacing:-1.5px}body h2{font-size:1.5rem;line-height:1.875rem;margin-bottom:1.5rem;letter-spacing:-1px}body h3{font-size:1.125rem;line-height:1.5rem;margin-bottom:1.5rem;letter-spacing:-1px}body h4{font-size:1rem;line-height:1.375rem;margin-bottom:1.5rem}body h5{font-size:1rem;line-height:1.25rem;margin-bottom:1.5rem}body h6{font-size:1rem;line-height:1rem;margin-bottom:.75rem;font-weight:700}body a{text-decoration:none;outline:0}body a:hover{outline:0}body a:focus{outline:thin dotted}body p{-ms-word-wrap:break-word;word-wrap:break-word}body .wp-audio-shortcode,body .wp-caption,body .wp-video-shortcode,body address,body dd,body hr,body iframe,body ol,body p,body pre,body table,body ul{margin-top:0;margin-bottom:1.5rem}body audio:not([controls]){display:none}body [hidden]{display:none}body ::-moz-selection{background:#4a89dc;color:#fff;text-shadow:none}body .in-text-selection,body ::selection{background:#4a89dc;color:#fff;text-shadow:none}body ol,body ul{padding:0 0 0 1.875rem}body ul{list-style:square}body ol{list-style:decimal}body ol ol,body ol ul,body ul ol,body ul ul{margin:0}body b,body dt,body strong,body th{font-weight:700}body cite,body dfn,body em,body i{font-style:italic}body blockquote{padding-left:1.875rem;margin:0 0 1.875rem 1.875rem;border-left:solid 2px #474d54;padding-left:30px;margin-top:35px}body code,body kbd,body pre,body tt,body var{background:rgba(0,0,0,.05);font-size:.875rem;font-family:Monaco,Consolas,'Andale Mono','DejaVu Sans Mono',monospace}body pre.md-fences{padding:10px 30px;margin-bottom:20px;border:1px solid}body .md-fences .code-tooltip{bottom:-3.2em}body code,body kbd,body tt,body var{padding:2px 5px}body table{max-width:100%;width:100%;border-collapse:collapse;border-spacing:0}body td,body th{padding:5px 10px;vertical-align:top}body a{-webkit-transition:all .2s ease-in-out;transition:all .2s ease-in-out}body hr{background:#474d54}body #write>:first-child{margin-top:40px}body h1{margin-top:2em}body .math,body .mathjax-exps,body h1,body h2,body h3,body h4,body h5,body h6,body li,body p,body table{color:#dedede}body a{color:#e0e0e0;text-decoration:underline}body a:hover{color:#fff}body b,body dt,body strong,body th{color:#dedede}body mark{background:#d3d40e}body blockquote{color:#9da2a6;background-color:#494f56}body table a{color:#dedede}body td,body th{border:solid 1px #474d54;text-align:left}body li>p{margin-top:0;margin-bottom:0}body .task-list{padding-left:0}body .task-list-item{list-style:none;margin-left:-2em}body .task-list-item .task-list-item-checkbox{margin-right:.8em}body .task-list-item input{top:.1875rem}body .task-list-item input:before{content:'';display:inline-block;width:.875rem;height:.875rem;vertical-align:middle;text-align:center;border:1px solid #b8bfc6;background-color:#363b40;margin-top:-.4375rem}body .task-list-item input:checked:before,body .task-list-item input[checked]:before{content:'\221A';font-size:.625rem;line-height:.625rem;color:#dedede}body img{max-width:100%}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview pre[data-line]{position:relative;padding:1em 0 1em 3em!important}.markdown-preview pre[data-line]>code{position:relative;z-index:1}.markdown-preview pre[data-line] .line-numbers-rows{z-index:1}.markdown-preview pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;pointer-events:none;display:block;width:100%}.markdown-preview pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:var(--line-highlight-background,linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0)));line-height:inherit;white-space:pre}.markdown-preview pre[data-line] .line-highlight:before,.markdown-preview pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none}.markdown-preview pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-details{margin:0;padding:0;border:none}.markdown-preview .md-toc ol.md-toc-ol{margin:0;padding-left:1.6em}.markdown-preview .md-toc summary.md-toc-link-wrapper{cursor:pointer;list-style-position:outside}.markdown-preview .md-toc summary.md-toc-link-wrapper::marker{font-size:.85em}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='0']{margin-left:12px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='1']{margin-left:28px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='2']{margin-left:44px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='3']{margin-left:60px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='4']{margin-left:76px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='5']{margin-left:80px}.markdown-preview a.tag,.markdown-preview a.tag:active,.markdown-preview a.tag:link,.markdown-preview a.tag:visited,.markdown-preview span.tag:not(.token){display:inline-block;background-color:var(--vscode-badge-background,rgba(127,127,127,.18));color:var(--vscode-badge-foreground,currentColor);border-radius:2em;font-size:.85em;font-weight:500;padding:.05em .55em;line-height:1.5;white-space:nowrap;text-decoration:none;text-shadow:none;box-shadow:none;transition:background-color .12s ease,opacity .12s ease}.markdown-preview a.tag{cursor:pointer}.markdown-preview a.tag:focus,.markdown-preview a.tag:hover{background-color:var(--vscode-badge-background,rgba(127,127,127,.32));color:var(--vscode-badge-foreground,currentColor);opacity:.85;text-decoration:none;outline:0}.markdown-preview .wikilink-embed-content{border-left:3px solid var(--vscode-textBlockQuote-border,rgba(128,128,128,.3));background:var(--vscode-textBlockQuote-background,rgba(128,128,128,.05));margin:.5em 0;padding:.5em .75em;border-radius:0 3px 3px 0}.markdown-preview .wikilink-embed-content.wikilink-embed-error{border-left-color:var(--vscode-errorForeground,#cf222e);color:var(--vscode-errorForeground,#cf222e);font-style:italic;opacity:.8}.markdown-preview .wikilink-embed-content h1:first-child,.markdown-preview .wikilink-embed-content h2:first-child,.markdown-preview .wikilink-embed-content h3:first-child,.markdown-preview .wikilink-embed-content h4:first-child,.markdown-preview .wikilink-embed-content h5:first-child,.markdown-preview .wikilink-embed-content h6:first-child{margin-top:.25em}.markdown-preview .wikilink-embed-content .wikilink-embed-content{margin:.25em 0;padding:.25em .5em}.markdown-preview .block-id{display:none}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));border:4px solid var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));background-clip:content-box}.scrollbar-style::-webkit-scrollbar-thumb:hover{background-color:var(--vscode-scrollbarSlider-hoverBackground,rgba(120,120,120,.66))}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));border:4px solid var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb:hover{background-color:var(--vscode-scrollbarSlider-hoverBackground,rgba(120,120,120,.66))}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-details{margin:0;padding:0;border:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc ol.md-toc-ol{margin:0;padding-left:1.6em}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='0']{padding-left:0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='1']{padding-left:16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='2']{padding-left:32px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='3']{padding-left:48px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='4']{padding-left:64px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='5']{padding-left:80px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}:where(html:has(>body[data-preview-theme=dark])){--pele-bg:#100f0f;--pele-fg:#cecdc3;--pele-muted:#878580;--pele-line:#cecdc3;--pele-surface:#1c1b1a;--pele-surface-alt:#282726;--pele-border:#403e3c;--pele-accent:#4385be;--pele-critical:#d14d41}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+      </style>
+      
+    </head>
+    <body for="html-export">
+      <div class="crossnote markdown-preview  ">
+      
+<h1 id="intmax3-design-specification-official-formerly-detail3md">Intmax3 design specification (official; formerly <code>detail3.md</code>) </h1>
+<p><strong>Describes:</strong> <code>main</code> after the 2026-11-10 stranded-deposit / cluster-state changes (§2.11) and the<br>
+2026-11-09 close-safety fixes (§2.10), on top of branch<br>
+<code>claude/bold-hertz-0f2708</code> at commit <code>039e9e63</code> (2026-10-20; the same tree is<br>
+<code>861d44c5</code> on <code>claude/abstract-detail-spec-audit-738841</code>). Written against <code>7f129334</code> (2026-10-15:<br>
+<code>8acbe309</code> close ordered against a burn by the processed-send block, <code>9ef32e3c</code> an L1 deposit import is<br>
+one signed head, <code>7f129334</code> close falls back to the newest backable head) and brought up to date with<br>
+the 28 commits that followed (§2.9): the pass-1 circuit/contract fixes (C1–C3), the pass-3 settlement<br>
+fixes (H1, H2, M1), the 2026-10-16 cryptographic review (C01–C10, RNG separation, <code>eta</code>), the "B-series"<br>
+minimal fixes, the regenerated wire-v3 fixture cohort, the wallet-core snapshot/import gates, and the<br>
+2026-10-17 follow-up reviews of <code>src/common</code>, <code>src/utils</code>, <code>src/ethereum_types</code>.</p>
+<p><strong>Supersedes:</strong> the "current" sections of <a href="architecture-audit/archive/abstract2-1.md">abstract2-1.md</a> and<br>
+<a href="architecture-audit/archive/detail2.md">detail2.md</a>. Where those documents and this one disagree, this one describes the code.<br>
+Their historical sections remain history. This document does not describe the Lean models or the<br>
+audit reports; see <a href="audit/lean-current-safety.md">lean-current-safety.md</a> for that scope.</p>
+<p><strong>How to read:</strong> Chapter 1 (Overview) uses plain words and avoids type and function names. Every<br>
+Overview line has an id (<code>N..</code> network, <code>C..</code> channels, <code>G..</code> deposit/close game). Chapter 2 (Detail)<br>
+introduces the concrete names and cites the Overview lines it realises as <code>→ N12</code> etc. Source<br>
+citations are <code>path:line</code> in the tree named above; line numbers drift with later commits.</p>
+<hr>
+<h2 id="1-overview">1. Overview </h2>
+<h3 id="11-the-intmax3-base-network-the-rollup">1.1 The Intmax3 base network (the rollup) </h3>
+<ul>
+<li><strong>N01</strong> Intmax3 is a payment rollup on Ethereum. Ethereum holds all the money; the rollup only<br>
+records who is entitled to what.</li>
+<li><strong>N02</strong> The users of the rollup are not people but <em>channels</em>: every account on the rollup is a<br>
+channel, identified by a 32-bit number.</li>
+<li><strong>N03</strong> A channel is a small group of 2 to 8 signers (the <em>sig-cluster</em>) plus up to 2^20<br>
+(1,048,576) balance holders in total; the extra holders are <em>delegates</em> who have balances but do<br>
+not sign.</li>
+<li><strong>N04</strong> The rollup keeps almost no per-channel state on Ethereum. Each channel keeps its own<br>
+balance proof and the rollup stores only a chain of block hashes and a few checkpoints.</li>
+<li><strong>N05</strong> A <em>block</em> is a bundle of <em>sub-blocks</em>. Each sub-block belongs to one channel and carries<br>
+that channel's single transaction commitment (a transaction tree root) for that round.</li>
+<li><strong>N06</strong> Anyone on the rollup's block-producer allow-list may act as <em>block producer</em>; the list<br>
+(<code>isBlockProducer</code>, set through <code>setBlockProducer</code> by the deployer or the <code>blockProducerAdmin</code>)<br>
+starts empty, so nothing can be posted until a producer is named.</li>
+<li><strong>N07</strong> A producer prepays a <em>bond</em> on Ethereum: a base amount plus a per-block amount for every<br>
+block of theirs that is not yet finalized. A post is accepted only while the bond covers all of them.</li>
+<li><strong>N08</strong> Posting a block writes the new block-hash chain head on Ethereum and publishes the<br>
+<em>validity proof</em> data as blob data (EIP-4844). The transactions themselves are not published on<br>
+Ethereum; channels exchange them off-chain.</li>
+<li><strong>N09</strong> A guarded post names the exact chain state it extends; if someone else posted in between,<br>
+the post fails instead of forking the chain.</li>
+<li><strong>N10</strong> Deposits and channel registrations made on Ethereum are folded into two separate hash<br>
+chains with checkpoints, so a block proof built against an older checkpoint stays valid when new<br>
+deposits arrive later.</li>
+<li><strong>N11</strong> A <em>validity proof</em> covers the span of blocks from the last finalized state to the new head.<br>
+It proves that every sub-block was signed by the whole sig-cluster of its channel and that all<br>
+state roots were updated correctly.</li>
+<li><strong>N12</strong> Anyone can attest that the posted proof bytes match the blobs, and then call <em>finalize</em>.<br>
+Finalize checks the proof with a pinned verifier, that the proof starts at the last finalized state,<br>
+and that it ends exactly at the posted block head.</li>
+<li><strong>N13</strong> Finalized state roots are remembered forever. Everything that pays money out of the rollup<br>
+later (withdrawals, channel exits) must be anchored to a finalized root.</li>
+<li><strong>N14</strong> A posted block that is not finalized within about 12 hours of Ethereum blocks can be<br>
+removed by anyone without a proof; the chain is rolled back to before it.</li>
+<li><strong>N15</strong> A proof that the pinned verifier reports as <em>invalid</em> convicts the producer: the removed<br>
+blocks' per-block bonds and the base bond are forfeited, 90% to the reporter and 10% to the<br>
+treasury. A timeout removal forfeits nothing. A proof that merely cannot be evaluated never convicts.</li>
+<li><strong>N16</strong> Finalizing a block releases the bond held for that producer's earlier blocks at once. With<br>
+no unfinalized block left, the whole bond can be withdrawn.</li>
+<li><strong>N17</strong> The <em>public state</em> of the rollup is: block number, timestamp, the channel tree, the deposit<br>
+tree, and the tree of all previous public states.</li>
+<li><strong>N18</strong> Each channel's leaf in the channel tree records the last block that channel posted and the<br>
+root of that channel's own <em>send tree</em>: one leaf per block it posted, holding the previous and the<br>
+current block number and the transaction root.</li>
+<li><strong>N19</strong> A channel's <em>balance proof</em> is a recursive proof the channel keeps privately. It certifies<br>
+the channel's private state (asset tree, nullifier tree, sent-transaction tree), the public state<br>
+it was checked against, a <em>receive cursor</em> (how far the channel has processed incoming blocks), and<br>
+a hash chain of everything it has settled.</li>
+<li><strong>N20</strong> The <em>receive window</em> rule: a channel may advance its receive cursor up to any finalized<br>
+block, but if it has posted a send that the cursor has not yet covered, the cursor must stop before<br>
+that send and the preceding send must already be covered. Sends are therefore processed in order.</li>
+<li><strong>N21</strong> Every transfer has a <em>nullifier</em> derived from the transfer, the sender and the sender's<br>
+nonce, not from the block that settled it. Settling the same transfer twice yields the same<br>
+nullifier and is refused once.</li>
+<li><strong>N22</strong> Money enters the rollup by <em>deposit</em>: ETH (exact value) or a registered ERC-20 (measured<br>
+balance increase; fee-on-transfer tokens fail). The deposit names a 32-byte rollup recipient that<br>
+belongs to a channel.</li>
+<li><strong>N23</strong> Money leaves the rollup by <em>withdrawal</em>: a withdrawal proof anchored to a finalized root<br>
+lists transfers whose recipient is an Ethereum address; each is paid once (nullifier) into a<br>
+pull-payment ledger capped by the escrow.</li>
+<li><strong>N24</strong> A <em>partial withdrawal</em> from a channel is simply a send to a reserved <em>burn channel</em>; its<br>
+leaf is paid by the ordinary withdrawal proof. No separate contract step is involved.</li>
+<li><strong>N25</strong> A channel <em>exit</em> moves a channel's whole fund vector from the rollup escrow to that<br>
+channel's settlement contract; only one set-once contract (the <em>materializer</em>) may trigger it.</li>
+<li><strong>N26</strong> The rollup has an append-only <em>token registry</em>: index 0 is ETH, every other index is set<br>
+once to an ERC-20 address.</li>
+<li><strong>N27</strong> Channel registration on Ethereum is done by the deployer and records only the 2–8 signers,<br>
+the block-proposer slot and a commitment to the signer set; delegates are never registered on L1.</li>
+<li><strong>N28</strong> Every value-moving contract function is pinned to the deployment's chain id; the pinned<br>
+proof-verifier adapters must report the same chain. Local devnet (chain 31337) has explicit<br>
+exceptions (unguarded posting, short challenge windows).</li>
+<li><strong>N29</strong> The bond amounts are immutable deployment parameters (deploy scripts default to 0.1 ETH<br>
+base and 0.001 ETH per block).</li>
+<li><strong>N30</strong> Finality for the off-chain services means the RPC's <em>finalized</em> tag, bound to the rollup's<br>
+latest finalized block number and root; "latest" is never treated as durable.</li>
+<li><strong>N31</strong> A sub-block that names no signer is not a channel post: it cannot be refused on behalf of a<br>
+frozen channel and it does not move that channel's last-posted block.</li>
+<li><strong>N32</strong> The fraud verdict on a posted proof is decided by what the verifier returned, not by how much<br>
+gas was left: a verification that completed and rejected the proof is <em>invalid</em> even if it used most<br>
+of its budget; only a run that really ran out of gas is <em>starved</em>, and a starved run never convicts.</li>
+<li><strong>N33</strong> A fraud proof must fit under the EIP-7825 per-transaction gas cap, and the reporter is paid<br>
+only out of the offender's bond, never from escrow. The close-intent submission does not yet fit<br>
+under that cap (§2.8).</li>
+<li><strong>N34</strong> Deployment order is a contract rule: the settlement stack must be attached to the rollup<br>
+before its first deposit and before any token is registered. A rollup that already holds escrow can<br>
+never receive an exit materializer, and the token-registration script refuses to run on one unless<br>
+told explicitly that the rollup will never carry channels.</li>
+<li><strong>N35</strong> Every verifying key and every checked-in proof belong to one <em>cohort</em> (16 proof-free<br>
+configurations, 16 full proofs, 18 companion files) that is regenerated together whenever any<br>
+circuit changes; the close tests derive the settlement contract addresses from that cohort.</li>
+</ul>
+<h3 id="12-channels-and-inter-channel-payments">1.2 Channels and inter-channel payments </h3>
+<ul>
+<li><strong>C01</strong> A channel's balances are <em>encrypted</em>: every balance holder has one lattice (Regev)<br>
+ciphertext per token, decryptable only with that holder's own key. Nobody else, not even the other<br>
+signers, sees individual balances.</li>
+<li><strong>C02</strong> A channel holds up to 10 tokens. Each balance row is a 10-wide vector of ciphertexts;<br>
+the channel's total per token (the <em>fund vector</em>) is public to its members and to L1 at close.</li>
+<li><strong>C03</strong> The channel's <em>state</em> is a signed document: a header committing the balance rows, the<br>
+token registry, the version counters, a hash chain of settled transactions, the fund vector, and a<br>
+two-part tag: H1 (the balance state) and H2 (zero for an in-channel update, the channel's own<br>
+transaction-tree root for a payment leaving the channel).</li>
+<li><strong>C04</strong> A state is valid only when <strong>all</strong> sig-cluster members sign it (N-of-N). Signatures are<br>
+post-quantum Falcon-512 over a Poseidon hash of the state. Delegates never sign.</li>
+<li><strong>C05</strong> Each transition names its predecessor by digest and increases an epoch and a version<br>
+counter by one, so two different successors of the same predecessor are siblings, never a chain.</li>
+<li><strong>C06</strong> <em>In-channel send:</em> the sender proves with a small STARK, in the browser or CLI, that it<br>
+decrypted its own balance, that the new balance is the old minus the amount, that nothing is<br>
+negative, and that the amount ciphertext for the recipient is well formed.</li>
+<li><strong>C07</strong> The sender also signs the transaction with a separate lightweight key (the <em>sender<br>
+authorization</em> signature), bound to the sender's registered slot.</li>
+<li><strong>C08</strong> The recipient is credited by adding the amount ciphertext to its own ciphertext<br>
+homomorphically. Each credit consumes one unit of a 64-credit noise budget per cell; a cell at 64<br>
+refuses further credits until it is re-encrypted.</li>
+<li><strong>C09</strong> A sender spends a cell that has received credits directly (the proof decrypts it), so<br>
+re-encryption (<em>refresh</em>) is optional maintenance, not a precondition of sending.</li>
+<li><strong>C10</strong> Co-signers verify everything before signing: the predecessor link, the counters, the<br>
+STARK, the sender authorization, that H2 is zero, that the fund vector, settled chain and<br>
+nullifier state did not move, and the recipient's credit budget.</li>
+<li><strong>C11</strong> Co-signing is one agreement round. On a single host, one process signs every slot it<br>
+controls. In a <em>cluster</em>, each host signs only its own slots, pools the others' signatures, verifies<br>
+every one of them, and adopts the head only when all are present.</li>
+<li><strong>C12</strong> A signer never signs two different successors of the same predecessor with the same key:<br>
+a durable per-key ledger returns the earlier signature on an exact retry and refuses any sibling.<br>
+The browser worker enforces the same rule in IndexedDB before releasing a signature.</li>
+<li><strong>C13</strong> A cluster round that is still incomplete warns after a minute, halts the channel's<br>
+mutating operations after five minutes, and after 24 hours automatically closes the channel at<br>
+its last fully signed state. A proposal that a host's own check refuses is dropped at once.</li>
+<li><strong>C14</strong> Before any signature that moves assets is released, the signer must hold a prepared <em>exit<br>
+kit</em> for exactly that successor (see G-lines): a head without an exit kit is "kit-pending" and<br>
+blocks further in-channel signatures until the kit is installed. No signature waits for<br>
+Ethereum: a successor is final for the channel once the sig-cluster has signed it. The block<br>
+producer posts the block of every debit, burn or deposit import right away, so its head's backing<br>
+finalizes and a close can use it (G16).</li>
+<li><strong>C15</strong> <em>Inter-channel payment:</em> the sending channel debits the sender's ciphertext and its fund<br>
+vector, builds one base-layer transfer to the destination channel, and signs a state whose H2 is<br>
+the root of the one-transaction tree. Authorizing the payment and agreeing to the debit are one<br>
+inseparable signature.</li>
+<li><strong>C16</strong> The same proof format as in-channel sends is used for the debit, extended with two<br>
+"delta" ciphertexts (minus for the sender, plus for the receiver) that must both encrypt the public<br>
+amount.</li>
+<li><strong>C17</strong> The signed state and its transaction root are handed to the block producer as the<br>
+channel's sub-block. The local journal commits first; the block reaches Ethereum later as part of a<br>
+validity candidate.</li>
+<li><strong>C18</strong> The destination channel imports the payment in two steps: <em>fund import</em> appends a tagged<br>
+"unapplied incoming" leaf to its settled-transaction tree and raises its fund vector and an<br>
+"unallocated incoming" counter; <em>bundle apply</em> swaps that leaf for the plain hash, credits the<br>
+recipient's ciphertext and lowers the counter. Both steps are signed by the destination's<br>
+sig-cluster.</li>
+<li><strong>C19</strong> Both channels' new states are written to a two-phase journal before either channel's head<br>
+is replaced; recovery rolls the journal forward and never signs a second version of the transfer.</li>
+<li><strong>C20</strong> A channel can hold up to 10 tokens; the registry is append-only and every base-layer token<br>
+index maps to exactly one local slot. Amounts of different tokens are never added together.</li>
+<li><strong>C21</strong> Delegates join at any time through a cosigner-signed state that appends a balance row;<br>
+delegates are never removed. The sig-cluster itself never changes after settlement deployment.</li>
+<li><strong>C22</strong> A <em>burn</em> (partial withdrawal) is an inter-channel payment to the reserved burn channel with<br>
+an Ethereum address as recipient. The rollup pays it from the ordinary withdrawal proof.</li>
+<li><strong>C23</strong> A burn is accepted only while the block producer can afford to post the blocks that<br>
+settle it (bond top-up plus a gas reserve); the block producer settles it in the background without<br>
+holding the channel.</li>
+<li><strong>C24</strong> Every signed state carries a per-row <em>exit address</em> (20-byte Ethereum address) chosen when<br>
+the row was created. No transition can change it; it is what a close pays to.</li>
+<li><strong>C25</strong> A payment that was signed but whose block never reaches Ethereum cannot be settled, cannot<br>
+be received, and cannot be closed on; the channel exits from its newest head whose backing is<br>
+finalized (see G-lines).</li>
+<li><strong>C26</strong> Nothing in a channel is proved with the heavy rollup proof systems on the client: browsers<br>
+prove only the small lattice STARKs and sign; balance proofs, close proofs and their compact<br>
+wrappers are produced natively, outside the browser.</li>
+<li><strong>C27</strong> The exit address, the sender-authorization key and the lattice key of a row are three<br>
+different keys; the signer identity (Falcon) is a fourth. None is a synonym for another.</li>
+<li><strong>C28</strong> Channel operations are refused while a settlement close is pending or finished; a channel<br>
+that has been frozen on Ethereum cannot post new sub-blocks.</li>
+<li><strong>C29</strong> A signed channel state is small enough to be journaled, replayed and compared byte for<br>
+byte; every recovery path compares the exact before and after digests, never "the newest file".</li>
+<li><strong>C30</strong> The channel's own hash chain of settled transactions and the balance proof's chain must be<br>
+identical for a head to be exit-capable; this is what ties a signed state to the rollup's view.</li>
+<li><strong>C32</strong> Every sig-cluster holds at least one <em>daemon signer</em>: a cosigner slot whose key the<br>
+native <code>channel_member</code> derives itself. Browser sessions sit at delegate slots and sign nothing<br>
+but their own join; they hold no exit kit and consult no L1, so a cluster of browsers alone would<br>
+have no backing-finality gate and no signer-independent exit. The CLI refuses to sign a genesis or<br>
+a join, and to freeze the L1 member set, unless it controls such a slot (<code>require_daemon_signer</code>).</li>
+<li><strong>C33</strong> The whole sig-cluster holds the channel's private Balance state. The host whose daemon<br>
+advances it (deposit import, inter-channel send, burn) ships the sealed live snapshot, the producer<br>
+journal and the burn/close sidecars to every cluster peer, authenticated under the cluster secret;<br>
+a peer keeps them as a passive replica it never opens while the driver lives, and a sig-cluster<br>
+member promotes one on failover. A deposit recipient is handed out only once a peer holds its salt, and a<br>
+burn is reported live only once a peer holds the state its payout proof needs.</li>
+<li><strong>C31</strong> A channel snapshot presented to a wallet or a service is trusted only after four structural<br>
+checks, before any signature is counted: the unsigned registration record agrees with the signed<br>
+state on the number of signers and delegates; every listed participant's identity is the one<br>
+registered for its slot; every key is well formed before it is hashed; and the settled-transaction<br>
+tree has the expected shape. Only then are the N-of-N signatures verified.</li>
+<li><strong>C32</strong> Co-signers accept only the <em>decrypted</em> form of a sender's proof, in which the sender proves<br>
+it decrypted its own cell; the older <em>witnessed</em> form, satisfiable with a degenerate key, is refused.</li>
+<li><strong>C33</strong> The lattice parameters are fixed (dimension 2048, noise parameter 2, 256 plaintext digits);<br>
+a parameter set naming anything else is rejected. The hiding proofs draw their leaf salts and their<br>
+masking randomness from independent random streams, so a published salt reveals nothing about a mask.</li>
+<li><strong>C34</strong> Numbers decoded from any wire or public-input encoding are canonical: a word that does not<br>
+fit its field is an error, never silently reduced, so one object never has two encodings. Decoding<br>
+peer-supplied data never panics; malformed input is an ordinary error returned before verification.</li>
+<li><strong>C35</strong> After a close, a claim for an imported-but-unapplied payment names the receiver's lattice<br>
+key, so the claim cannot be redirected to another participant's slot.</li>
+</ul>
+<h3 id="13-deposit-into-a-channel-and-the-close-game">1.3 Deposit into a channel, and the close game </h3>
+<ul>
+<li><strong>G01</strong> <em>Deposit into a channel:</em> the wallet reserves capacity for the exact intent and the<br>
+candidate row first (amount fits in 64 bits, the row's credit budget has room), then signs and<br>
+durably stores the raw Ethereum transaction, then broadcasts it; a retry resends the same bytes.</li>
+<li><strong>G02</strong> Once the deposit is finalized on Ethereum and received by the channel's balance proof, the<br>
+sig-cluster signs <strong>one</strong> new state that raises the fund vector and credits the depositor's<br>
+ciphertext in the same step. There is no intermediate signed state.</li>
+<li><strong>G03</strong> The deposit's rollup recipient is a channel-owned 32-byte tag, distinct from the row's<br>
+20-byte exit address; the completed reservation stays as a tombstone so a timeout never pays twice.</li>
+<li><strong>G04</strong> <em>Settlement deployment:</em> each channel gets one settlement contract (the <em>Manager</em>) pinned to<br>
+the rollup, the verifiers, the signer-set commitment and a snapshot of the participants, plus a<br>
+shared set-once <em>materializer</em> that journals the channel's posts and performs the exit.</li>
+<li><strong>G05</strong> The materializer records the last block each bound channel posted and refuses any new post<br>
+for a channel that is frozen or has exited; the whole batch containing such a post fails.</li>
+<li><strong>G06</strong> <em>Freeze:</em> any signer (or any participant in the deployment snapshot, delegates included)<br>
+may request a close. This freezes the channel on Ethereum and starts a 10-minute grace period.</li>
+<li><strong>G07</strong> <em>Close intent:</em> after the grace period anyone may submit a signed head with its close proof.<br>
+The head must be N-of-N signed, its fund root finalized, and its fund vector must be <em>attested</em>: a<br>
+backing proof shows the balance proof behind it holds exactly that fund vector at a finalized root.</li>
+<li><strong>G08</strong> <em>Challenge:</em> while the challenge window is open (one day on public chains, shorter on the<br>
+devnet, bounded by a horizon of two periods), anyone may replace the pending head with a strictly<br>
+newer one (higher epoch, or same epoch and higher version) that passes the same checks.</li>
+<li><strong>G09</strong> <em>Cancel:</em> a proof that a newer version was revived by the members cancels the close,<br>
+unfreezes the channel, and lowers the freeze counter by one; the request generation and the<br>
+"highest cancelled version" floor are never lowered.</li>
+<li><strong>G10</strong> <em>Finalize:</em> after the deadline has strictly passed, anyone finalizes; the finalized head's<br>
+per-token amounts become the channel's claim caps.</li>
+<li><strong>G11</strong> <em>Materialize:</em> anyone presents the attested backing proof again; the materializer sets a<br>
+one-shot exit latch and moves every token of the fund vector from the rollup escrow to the Manager<br>
+in one transaction.</li>
+<li><strong>G12</strong> <em>Ordering against burns:</em> a backing proof carries the block up to which the channel has<br>
+processed its own sends. The materializer accepts a head only if that block is at or after the<br>
+channel's last posted block. So a head from before a posted burn can never close, and a burn can<br>
+never be posted after a freeze; the burned amount is paid exactly once.</li>
+<li><strong>G13</strong> <em>Claims:</em> each balance holder proves the decrypted amount of its own ciphertext under the<br>
+finalized head and registers a claim; claims are paid by pull to the row's exit address, capped<br>
+per token by the finalized amount.</li>
+<li><strong>G14</strong> A payment that was imported but not yet applied at close is claimed through its tagged leaf<br>
+with a separate proof; a payment first received after close is claimed through a serial<br>
+continuation of the balance proof, which also extends the cap by the new amount.</li>
+<li><strong>G15</strong> Funds are pulled from the rollup into the Manager by exact amount (cap minus received), and<br>
+a payout never exceeds what was pulled.</li>
+<li><strong>G16</strong> <em>Which head to close on:</em> the close tooling uses the latest signed head whose exit kit's<br>
+backing root (the Balance proof's anchor, <code>finalized_extended_state_commitment</code>) is finalized; if<br>
+the latest head's block never reached Ethereum, it walks back through the archived signed heads to<br>
+the newest predecessor with a finalized backing and a retained exit kit, and never fabricates a<br>
+head or a kit. The signed fund root (<code>channel_fund.intmax_state_root</code>) is pinned at genesis and<br>
+never changes, so it is not the finality signal.</li>
+<li><strong>G17</strong> <em>Non-cooperative exit</em> needs no new signature from anyone: the last signed head and its<br>
+retained exit kit are enough; only gas and an Ethereum transaction signer are needed to publish.</li>
+<li><strong>G18</strong> The old cooperative close-funding path, the special-close penalty game and the late<br>
+outgoing-debit correction are retired entry points that always revert.</li>
+<li><strong>G19</strong> A validity candidate that still contains a sub-block of a frozen or exited channel is<br>
+refused by the block producer before any Ethereum transaction, with a readable error.</li>
+<li><strong>G20</strong> Devnet exceptions (chain 31337) shorten the challenge period and allow unguarded posting;<br>
+they are not available on public chains.</li>
+<li><strong>G21</strong> When a co-signer approves a deposit import it rebuilds the whole import head from its own<br>
+ledger, including the settled-transaction tree, and signs only that rebuild; nothing is copied from<br>
+the proposal, so a proposer cannot smuggle in an extra "unapplied incoming" leaf that would later<br>
+be claimable from escrow.</li>
+<li><strong>G22</strong> The exit moves exactly the amounts the backing proof attests: the materializer recomputes<br>
+the fund digest from the proof's own vector and refuses any other vector.</li>
+<li><strong>G23</strong> <em>Late deposit</em> (2026-11-10): an L1 deposit to the channel's recipient that no signed state<br>
+imported before the close is refunded, after the close, to its L1 <code>depositor</code>: the holder of the<br>
+channel's private Balance state proves one ordinary ReceiveDeposit step from the materializer's<br>
+confirmed late cursor (the same cursor and nullifier set as G14's post-close receive), and the<br>
+materializer credits the depositor's pending withdrawal on the rollup directly. Amounts that do<br>
+not fit u64 are refused on chain. A deposit that was received into the private state but never<br>
+signed (one co-signer refused the import) is provable from the retained pre-receive generation.</li>
+</ul>
+<h3 id="14-diagrams">1.4 Diagrams </h3>
+<h4 id="architecture">Architecture </h4>
+<div class="mermaid">flowchart LR
+  subgraph CH["Channel (2-8 signers + delegates)"]
+    W["Sig-cluster and delegate wallets&lt;br/&gt;encrypted balances, STARKs, Falcon N-of-N"]
+    K["Exit kit per signed head&lt;br/&gt;(balance proof + backing proof)"]
+  end
+  BP["Block producer + validity prover&lt;br/&gt;(bonded; keyless prover)"]
+  subgraph L1["Ethereum"]
+    R["IntmaxRollup&lt;br/&gt;block-hash chain, deposits, withdrawals, escrow, bond"]
+    M["ChannelSettlementManager (per channel)&lt;br/&gt;freeze / intent / challenge / finalize / claims"]
+    X["CloseFundingMaterializer (set-once)&lt;br/&gt;post journal, backing attestation, exit"]
+  end
+  W -- "signed sub-block" --&gt; BP
+  BP -- "post + blob + finalize" --&gt; R
+  W -- "deposit / withdrawal proof" --&gt; R
+  K -- "attest / materialize" --&gt; X
+  X -- "creditChannelExit" --&gt; R
+  M -- "freeze / unfreeze (generation)" --&gt; X
+  X -- "lastPostedBlock, attested backing" --&gt; M
+  W -- "requestClose / submitCloseIntent / claims" --&gt; M
+</div><h4 id="in-channel-send-cluster-mode--c06c13">In-channel send (cluster mode) → C06–C13 </h4>
+<div class="mermaid">sequenceDiagram
+  participant S as Sender wallet
+  participant G1 as Signer 1 (receives the proposal)
+  participant GK as Each other signer
+  S-&gt;&gt;S: decrypt own balance, prove STARK, sign sender authorization
+  S-&gt;&gt;G1: unsigned proposal (successor state + proof)
+  G1-&gt;&gt;G1: verify gate (predecessor, counters, STARK, auth, H2=0, budget)
+  G1-&gt;&gt;G1: sign its own slot (ledger: one successor per predecessor)
+  G1-&gt;&gt;GK: propose + own signature
+  GK-&gt;&gt;GK: same gate, each signs its own slot with its own key (ledger)
+  GK-&gt;&gt;G1: signatures
+  G1-&gt;&gt;G1: merge: verify every pooled signature, adopt N-of-N head
+  GK-&gt;&gt;GK: merge independently, adopt head
+  G1--&gt;&gt;S: N-of-N signed state
+  Note over G1,GK: incomplete round: warn 1 min, halt 5 min, auto-close 24 h
+</div><h4 id="inter-channel-payment-a--b--c15c19">Inter-channel payment A → B → C15–C19 </h4>
+<div class="mermaid">sequenceDiagram
+  participant A as Channel A (sender)
+  participant J as 2PC journal
+  participant P as Block producer
+  participant L1 as Ethereum
+  participant B as Channel B (receiver)
+  A-&gt;&gt;A: debit proof (deltas encrypt amount), base transfer, H2 = tx root
+  A-&gt;&gt;A: prepare exit kit for the debit head
+  A-&gt;&gt;A: N-of-N sign debit head
+  B-&gt;&gt;B: verify A's debit, build fund-import + bundle-apply states
+  B-&gt;&gt;B: N-of-N sign both (credit-only, kit-pending)
+  A-&gt;&gt;J: PREPARED (both post-states, fsync)
+  J-&gt;&gt;A: replace head A
+  J-&gt;&gt;B: replace head B
+  J-&gt;&gt;J: COMMITTED
+  A-&gt;&gt;P: signed sub-block (tx root)
+  P-&gt;&gt;L1: later: post block + validity proof, finalize
+  A-&gt;&gt;A: live settle, install exit kit
+  B-&gt;&gt;B: receive via balance proof, install exit kit
+</div><h4 id="deposit-into-a-channel--g01g03">Deposit into a channel → G01–G03 </h4>
+<div class="mermaid">sequenceDiagram
+  participant U as Depositor wallet
+  participant D as Daemon signer (sig-cluster member)
+  participant P as Block producer
+  participant L1 as Ethereum
+  participant SC as Sig-cluster
+  U-&gt;&gt;D: deposit request (amount, token, row)
+  D-&gt;&gt;D: preflight + reserve capacity (u64 room, credit budget)
+  U-&gt;&gt;U: sign raw tx, fsync, broadcast (retry = same bytes)
+  U-&gt;&gt;L1: deposit(recipient tag, amount)
+  L1--&gt;&gt;D: finalized receipt
+  D-&gt;&gt;P: deposit into the channel's producer block
+  D-&gt;&gt;D: live receive, prepare exit kit for the ONE import state
+  D-&gt;&gt;SC: sign import state (fund += amount, ciphertext credited)
+  SC--&gt;&gt;D: N-of-N import head
+  D-&gt;&gt;D: install head exit kit, mark reservation completed (tombstone)
+</div><h4 id="non-cooperative-close-and-exit--g06g17">Non-cooperative close and exit → G06–G17 </h4>
+<div class="mermaid">sequenceDiagram
+  participant P as Participant
+  participant M as Manager
+  participant X as Materializer
+  participant R as IntmaxRollup
+  participant W as Any publisher
+  P-&gt;&gt;P: pick head: latest with finalized fund root, else newest backable predecessor
+  P-&gt;&gt;M: requestClose / requestCloseAsParticipant
+  M-&gt;&gt;X: freezeFromManager(generation)
+  W-&gt;&gt;X: attestSignedHeadBacking(backing proof)
+  Note over M: grace 600 s
+  W-&gt;&gt;M: submitCloseIntent(head, close proof) -- needs attested backing, finalized fund root
+  Note over M: challenge window: strictly newer head may replace; cancel proof may revive
+  W-&gt;&gt;M: finalizeCloseGuarded(digest, generation) after deadline
+  W-&gt;&gt;X: materializeSignedHead(backing proof)
+  X-&gt;&gt;X: processed-send block &gt;= lastPostedBlock, set exit latch
+  X-&gt;&gt;R: creditChannelExit(token, amount) for each token
+  W-&gt;&gt;M: pullChannelTokenFunds(token) -- exact cap - received
+  P-&gt;&gt;M: submitWithdrawalClaim / submitPostCloseClaim (or claimLateIncoming on X)
+  P-&gt;&gt;M: claimWithdrawalCredit(nullifier) -&gt; paid to exit address
+</div><h4 id="burn-partial-withdrawal-and-its-ordering-against-a-close--c22c23-g12">Burn (partial withdrawal) and its ordering against a close → C22–C23, G12 </h4>
+<div class="mermaid">sequenceDiagram
+  participant A as Channel A
+  participant P as Producer
+  participant R as IntmaxRollup
+  participant X as Materializer
+  A-&gt;&gt;A: burn = inter-channel send to burn channel (debit head H_b)
+  A-&gt;&gt;P: sub-block with the burn
+  alt burn block posted first
+    P-&gt;&gt;R: post block B
+    R-&gt;&gt;X: recordPost(A, B) -&gt; lastPostedBlock = B
+    R-&gt;&gt;R: withdrawNative(burn leaf proof) pays once
+    Note over X: a close on a pre-burn head has processed-send block &lt; B -&gt; refused
+  else freeze first
+    A-&gt;&gt;X: freezeFromManager
+    P-&gt;&gt;R: post block containing A's sub-block
+    R-&gt;&gt;X: recordPost(A, ...) reverts -&gt; whole post fails
+    Note over A: burn never settles; the close returns the amount in its vector
+  end
+</div><hr>
+<h2 id="2-detail">2. Detail </h2>
+<h3 id="21-base-network-objects-and-functions">2.1 Base network: objects and functions </h3>
+<p><strong><code>IntmaxRollup</code></strong> (<code>contracts/src/IntmaxRollup.sol</code>) is the single rollup contract → N01. Its<br>
+accounts are channels keyed by <code>channel_id: u32</code> (<code>src/constants.rs:16-21</code>) → N02.</p>
+<p><strong><code>SubBlock { channelId, timestamp, txTreeRoot, keyIds }</code></strong> is one channel's fast block<br>
+(<code>IntmaxRollup.sol:347-352</code>) → N05. A <em>block</em> is an array of sub-blocks; the block hash folds the<br>
+previous hash, the sub-block fields, the deposit chain and the channel-registration chain<br>
+(<code>:2292-2327</code>). Inside a batch only the last sub-block carries the new deposit and registration chain<br>
+values (<code>:1153-1166</code>). On L1 only the chain head per batch end is stored in <code>blockHashChainAt</code><br>
+(<code>:1186-1188</code>) → N04, N08.</p>
+<p><strong>Posting.</strong> <code>postBlockAndSubmitGuarded</code> (<code>:983</code>) requires that <code>blockNumber</code> and <code>blockHashChain</code><br>
+have not moved since the proof was built (<code>:983-996</code>) → N09; the unguarded <code>postBlockAndSubmit</code><br>
+(<code>:964-981</code>) works only on chain 31337 → N28. Both reach <code>_postBlock</code> (<code>:1056</code>), which, for every<br>
+sub-block, calls the materializer's <code>recordPost(channelId, blockNumber)</code> and reverts the whole post if<br>
+that call reverts (<code>:1120-1135</code>) → G05, then <code>_submit</code> (KZG <code>postCommitment</code>) and <code>_chargeBond</code>.<br>
+The submission commitment covers domain, blob hashes, blob count, state root, L1 block and<br>
+submission id (<code>contracts/src/BlobKZGVerifier.sol:77-95, 450-468</code>); the blobs carry the compact<br>
+validity proof, not transactions → N08.</p>
+<p><strong>Deposit and registration chains.</strong> <code>deposit</code> and <code>registerChannel</code> fold into pending keccak<br>
+chains and record immutable checkpoints (<code>_recordPendingChainsCheckpoint</code>, <code>:928-959, 998-1040</code>);<br>
+a batch consumes the checkpoint its proof names → N10. The deposit chain is<br>
+<code>keccak(prev, depositor, recipient, tokenIndex, amount, auxData)</code> (<code>:1249-1256</code>); the recipient is<br>
+a tag-1 value <code>Poseidon("UID", channel_id, salt)</code> (<code>src/circuits/balance/common/recipient.rs:19-37</code>)<br>
+→ N22, G03.</p>
+<p><strong>Bond.</strong> <code>bonds[producer] = {balance, posted, released}</code> in one slot (<code>:340-345, 1694-1699</code>).<br>
+A post needs <code>balance &gt;= baseStake + postStake × (unfinalized posts incl. this one)</code> (<code>:1065-1074</code>)<br>
+→ N07. <code>depositBond</code>, <code>withdrawBond</code> (<code>:1704-1714</code>), <code>releaseBond</code> (<code>:1726-1738</code>), release on<br>
+<code>finalize</code> (<code>:1580</code>) → N16. Forfeiture on proven fraud: <code>postStake</code> per removed post plus <code>baseStake</code>,<br>
+capped, 90 % reporter / 10 % treasury as pull payments; timeout removal forfeits nothing<br>
+(<code>:2149-2178</code>) → N15. <code>baseStake</code>/<code>postStake</code> are non-zero immutable constructor parameters<br>
+(<code>:706-708</code>; defaults <code>contracts/script/Deploy.s.sol:60-61</code>) → N29.</p>
+<p><strong>Validity proof and finalize.</strong> <code>ExtendedPublicState</code> = public state + block chain + deposit chain</p>
+<ul>
+<li>deposit count + registration chain + <code>bp_sig_chain</code><br>
+(<code>src/circuits/validity/block_hash_chain/ext_public_state.rs:39-46, 95</code>). The validity circuit's<br>
+public inputs are keccak(initial/final block number, block chain, ext commitment, prover address),<br>
+re-exposed by the MLE/WHIR wrapper as 8 u32 limbs (<code>IntmaxRollup.sol:2255-2290</code>,<br>
+<code>src/circuits/validity/validity_circuit.rs:36-44, 264-286</code>). It verifies the block-chain proof<br>
+recursively and, when <code>bp_sig_chain ≠ 0</code>, the aggregate N-of-N signature-list proof<br>
+(<code>validity_circuit.rs:214-262</code>) → N11. <code>attestProofData</code> binds proof bytes to blobs → N12.<br>
+<code>finalize</code> requires: the submission's own root, the batch end height, attested proof bytes, initial<br>
+ext commitment = <code>latestFinalizedStateRoot</code>, chain heads = <code>blockHashChainAt</code>, no height regression<br>
+(<code>:1517, 1539-1550, 1996-2026</code>); on success it sets <code>latestFinalizedStateRoot</code>,<br>
+<code>isFinalizedStateRoot[root] = true</code>, <code>latestFinalizedBlockNumber</code> and releases the bond → N12, N13.</li>
+</ul>
+<p><strong>Fraud and timeout.</strong> <code>fraudProof</code> convicts only on a proof-dependent INVALID verdict from the<br>
+pinned verifier; wrong preimage, gas starvation or an unevaluable proof never convict<br>
+(<code>:2110-2121</code>) → N15. A submission unfinalized after 3600 L1 blocks is removable without proof;<br>
+removal truncates that and all later submissions and rolls the chain back (<code>_truncateSubmissions</code>,<br>
+<code>_rollbackBatch</code>, <code>:687, 1640-1648, 2188-2252</code>), calling the materializer's <code>rollbackPost</code> in<br>
+descending order → N14. Fraud proofs cannot reach at or below <code>latestFinalizedBlockNumber</code><br>
+(<code>:1574-1576, 1628-1631</code>).</p>
+<p><strong>Public state and the channel tree.</strong> <code>PublicState { block_number, timestamp, channel tree root, deposit tree root, prev public-state-tree root }</code> (<code>src/common/public_state.rs:71-77</code>), block tree<br>
+height 63 (<code>constants.rs:14</code>) → N17. <code>ChannelLeaf { send-leaf index, prev, send-tree root, member root }</code>; each posted block appends <code>SendLeaf { prev, cur, tx_tree_root }</code> to that channel's own send<br>
+tree (<code>src/common/trees/channel_tree.rs:45-49, 95-105</code>;<br>
+<code>src/circuits/validity/block_hash_chain/update_channel_tree.rs:588-604</code>) → N18.</p>
+<p><strong>Balance proof.</strong> <code>BalancePublicInputs { channel_id, public_state, block_r, private_commitment, settled_tx_chain }</code> with <code>block_r ≤ public_state.block_number</code><br>
+(<code>src/circuits/balance/balance_pis.rs:52-77</code>); <code>PrivateState { asset tree root, nullifier tree root, sent-tx tree root, prev commitment, nonce, salt }</code> (<code>src/common/private_state.rs:23-41</code>) → N19.<br>
+Transitions: <code>ReceiveTransfer</code>, <code>ReceiveDeposit</code>, <code>SendTx</code>, <code>UpdatePublicState</code><br>
+(<code>src/circuits/balance/balance_processor.rs:94-174</code>). <code>UpdatePublicState</code> accepts any later public<br>
+state whose previous-root Merkle proof verifies (<code>common/update_public_state.rs</code>).</p>
+<p><strong>Sender ordering in a receive (C1b, 2026-10-15).</strong> <code>ReceiveTransfer</code> additionally requires the<br>
+sender's Balance proof to be the state right before the settled send:<br>
+<code>send_leaf.prev ≤ sender.block_r &lt; tx_block_number</code> (the bounds <code>SendTx</code> enforces on the sender's<br>
+own chain). Together with the validity rule that the nonce-checked TxV2 sits at index <code>channel_id</code><br>
+of the block tx tree (<code>update_channel_tree.rs</code>), a channel cannot back two receipts with one<br>
+pre-send state → N20, N21. The validity circuit verifies the N-of-N signature-list proof with the<br>
+cyclic helper, so the list cannot be seeded from a foreign predecessor (C1) → N11.</p>
+<p><strong>Receive window</strong> (<code>src/circuits/balance/common/receive_window.rs:1-16</code>, callers<br>
+<code>receive_transfer_circuit.rs:218-245, 440-461</code>, <code>receive_deposit_circuit.rs:305-322</code>): with<br>
+<code>prev_block_r</code>, <code>new_block_r</code>, the channel leaf's last outgoing block <code>channel_leaf.prev</code> and the<br>
+send leaf <code>(send_leaf.prev, send_leaf.cur)</code>: <code>new_block_r ≥ prev_block_r</code>,<br>
+<code>public_state.block_number ≥ new_block_r</code>, and when a send interval is required (feature<br>
+<code>authenticated-tail-receive</code>: iff <code>channel_leaf.prev &gt; prev_block_r</code>; default build: iff the channel<br>
+ever sent), <code>prev_block_r ≥ send_leaf.prev</code> and <code>new_block_r &lt; send_leaf.cur</code> → N20. The feature is<br>
+off by default (<code>Cargo.toml:178-179</code>). Note that only <code>block_r</code> is bounded by the send; the public<br>
+state may be any later finalized state. This is why the exit statement exposes <code>block_r</code> (§2.5).</p>
+<p><strong>Nullifiers.</strong> Transfer nullifier = Poseidon(transfer, from, transfer_index, sender nonce)<br>
+(<code>src/common/transfer.rs:38-54, 124</code>) → N21; deposit nullifier includes <code>deposit_index</code><br>
+(<code>src/common/deposit.rs:32-40</code>).</p>
+<p><strong>Withdrawals.</strong> <code>withdrawNative</code> / <code>withdrawERC20</code> verify a withdrawal proof anchored on any<br>
+finalized root, re-fold the leaves into the proof's public-input hash, consume each nullifier once<br>
+(<code>_consumeWithdrawalGuard</code>, <code>:1856-1859</code>) and credit pull ledgers capped by escrow<br>
+(<code>:1762-1817, 1856-1917</code>) → N23. A burn leaf (recipient tag 2 = L1 address, destination<br>
+<code>BURN_CHANNEL_ID = 0xFFFFFFFF</code>, <code>constants.rs:26-34</code>) is paid this way with no Manager flag<br>
+(<code>:880-897</code>) → N24, C22.</p>
+<p><strong>Escrow and exits.</strong> <code>escrowedByToken</code> grows on deposit (<code>:1245</code>) and shrinks on withdrawal with<br>
+checked subtraction (<code>:824-832</code>); <code>creditChannelExit(manager, token, amount)</code> is callable only by<br>
+the set-once <code>_channelExitMaterializer</code> (<code>:794-822</code>) → N25. <code>registerToken</code> is deployer-only,<br>
+set-once, index 0 = ETH (<code>:590, 625-634</code>) → N26. <code>registerChannel</code> is deployer-only, 2–8 members,<br>
+<code>delegateCount == 0</code>, ids 0 and <code>0xFFFFFFFF</code> reserved, records the IMCM member-set commitment and the<br>
+block-proposer slot (<code>:1292-1366</code>) → N27.</p>
+<p><strong>Pins.</strong> <code>releaseRuntime</code> requires <code>block.chainid == deploymentChainId</code> (<code>:184-186</code>); both MLE<br>
+adapters and their cores must report this chain and be distinct (<code>:719-777</code>) → N28. Off-chain<br>
+finality uses the RPC <code>finalized</code> tag bound to <code>latestFinalizedBlockNumber</code> / <code>isFinalizedStateRoot</code><br>
+(README "L1 finality boundary"; <code>src/validity_prover_service.rs:1-7, 651</code>) → N30.</p>
+<p><strong>Services.</strong> <code>ValidityProverService::prove_candidate</code> proves the span from the finalized anchor to<br>
+the producer head and exports <code>posting_artifact</code> / <code>finalize_artifact</code>; the keyless prover advances<br>
+its cursor only after an L1 acknowledgement (<code>acknowledge_candidate_from_l1</code>). The block producer's<br>
+<code>public_validity_publisher</code> signs exactly <code>postBlockAndSubmitGuarded</code>, <code>attestProofData</code>,<br>
+<code>finalize</code> (<code>src/public_validity_publisher.rs:1-7, 67-70</code>) → N06, N11, N12. Before the post, the<br>
+block producer's publish step (<code>api/lib/wallet-l1.js:110-133</code>) refuses a candidate containing a sub-block of a<br>
+frozen or exited bound channel with <code>VALIDITY_CANDIDATE_CONTAINS_FROZEN_CHANNEL_BLOCK</code> → G19.</p>
+<p><strong>Constants</strong> (<code>src/constants.rs</code>): block number u63 (<code>:13</code>), channel id 32 bits (<code>:16</code>), token<br>
+index 32 bits (<code>:2</code>); deposit tree 63, send/nullifier/asset trees 32 (<code>:15-38</code>);<br>
+<code>MAX_SIG_CLUSTER = 8</code> with <code>MEMBER_TREE_HEIGHT = 3</code>; <code>MAX_CHANNEL_MEMBERS = 2^20</code> with wallet and<br>
+balance-slot trees of height 20 (raised from 1024 / height 10 on 2026-11-24); <code>MAX_CHANNEL_TOKENS = 10</code><br>
+(<code>:189</code>) → N03, C02.</p>
+<h3 id="22-channel-state">2.2 Channel state </h3>
+<p><strong><code>ChannelRecord</code></strong> (<code>src/common/channel.rs</code>): <code>member_count: u8</code> in <code>2..=MAX_SIG_CLUSTER</code><br>
+(<code>:291-296</code>), <code>delegate_count: u32</code>, total ≤ 2^20 (<code>:310-319</code>); slots <code>0..member_count</code> are<br>
+cosigners, <code>member_count..member_count+delegate_count</code> are delegates (<code>:216-232</code>) → N03, C21.<br>
+Its native digest <strong>IMCR</strong> commits <code>close_freeze_nonce</code>, <code>set_version</code>, both counts, the active<br>
+<code>pk_g</code> (exactly <code>member_count + delegate_count</code> of them; padding slots are neither stored nor<br>
+hashed) and <code>regev_pk_root</code> (<code>:393-436</code>). Every other field is fixed-width, so the preimage<br>
+length fixes the identity count. <code>regev_pk_root</code> is <code>keccak([IMRR, active, digest(pk_0)…])</code> over<br>
+the active slots' Regev keys (<code>src/regev/keys.rs</code>). Both digests are native-only (no circuit or<br>
+Solidity twin) and cost O(active), not O(2^20).</p>
+<p><strong><code>BalanceState</code></strong> (<code>src/common/balance_state.rs:238-345</code>): <code>enc_balances</code> (one row of 10 Regev<br>
+ciphertexts per ACTIVE slot; padding slots are not stored), <code>regev_pk_digests</code>, <code>recipients</code> (per-row<br>
+20-byte exit address, immutable under every<br>
+transition, <code>:296-297</code>) → C01, C24; <code>settled_tx_chain</code>, <code>settled_tx_accumulator_root</code>,<br>
+<code>state_version</code>, <code>pending_adds</code> (active slots × 10, <code>u32</code>), <code>token_registry: [u32; 10]</code>, <code>token_count</code> → C02,<br>
+C20. <strong>H1</strong> = Poseidon over the 37-element <strong>IMB2</strong> header (counts, registry, chain, accumulator root,<br>
+<code>state_version</code>, slot-tree root over all 2^20 slots, every unused subtree folded in as the root of an<br>
+all-padding subtree); each slot leaf (<strong>IMS2</strong>, 104 elements) hashes its ciphertext<br>
+digests, pk digest, <code>pending_adds</code> and recipient (<code>:514-573, 816-870</code>) → C03.<br>
+The per-slot <code>regev_pk_digests</code> entry is the key every claim circuit binds the witnessed Regev key<br>
+to, so a wallet must never adopt a state that commits someone else's key at its slot:<br>
+<code>verify_snapshot_structure</code> requires <code>regev_pk_digests[slot] == poseidon_digest(members[slot].regev_pk)</code><br>
+for every active slot, and <code>verify_snapshot_own_slot</code> requires it to be the importing wallet's own<br>
+key digest, for cosigners and delegates alike (<code>src/wallet_core.rs</code>, 2026-10-16; before that only<br>
+the genesis-only cosigner signing path checked the own digest) → C01, C24.</p>
+<p><strong><code>ChannelState</code> signing digest (IMCH)</strong> commits: channel id, <code>epoch</code>, <code>small_block_number</code>,<br>
+<code>close_freeze_nonce</code>, the fund vector <code>channel_fund.amounts: [U256; 10]</code> (aligned to the registry,<br>
+never summed across tokens, <code>channel.rs:489-499</code>), <code>intmax_state_root</code>, H1, the nullifier root,<br>
+<code>unallocated_confirmed_incoming</code>, <code>prev_digest</code>, <code>h2_tag</code>, <code>state_version</code> (<code>channel.rs:623-647</code>)<br>
+→ C03, C05. <code>h2_tag</code> (<strong>H2</strong>) is zero for an in-channel update and the channel's own 1-leaf<br>
+<code>tx_tree_root</code> for an inter-channel send (<code>:592-598</code>); a zero root is refused on that path<br>
+(<code>src/circuits/channel/state_update_verifier.rs:660-670</code>) → C03, C15. Every transition checks<br>
+<code>epoch = prev.epoch + 1</code> and <code>prev_digest = prev.digest</code> (<code>state_update_verifier.rs:1485-1493</code>)<br>
+→ C05. The <strong>token funds digest</strong> (IMTF) is a fixed 92-u32-word keccak preimage over the full<br>
+registry, token count and ten U256 amounts (<code>channel.rs:518-522</code>).</p>
+<p><strong>Settled-transaction accumulator</strong> (height 20): outgoing and applied entries are raw <code>tx_hash</code><br>
+leaves; an unapplied incoming entry is <code>keccak(IMUI ‖ tx_hash)</code> (<code>src/wallet_core.rs:80-90</code>,<br>
+<code>balance_state.rs:55-62</code>) → C18, G14. The <code>settled_tx_chain</code> is the base-settlement linkage and must<br>
+equal the balance proof's <code>settled_tx_chain</code> for the head to be exit-capable (§2.5) → C30.</p>
+<p><strong>Signatures.</strong> Cosigners sign with Falcon-512 under Poseidon hash-to-point: <code>sign_state</code> →<br>
+<code>sign_digest(falcon_key)</code> (<code>wallet_core.rs:1122-1128</code>), <code>verify_state_sig</code> (<code>:285-294</code>); the<br>
+identity <code>pk_g</code> is <code>Poseidon(IMFK ‖ encode(h))</code> → C04. <code>pk_b</code> is the BabyBear sender-authorization<br>
+key, the Regev key pair holds balances, the recipient is the exit address → C27.</p>
+<p><strong>Regev</strong> (<code>src/regev/params.rs</code>): <code>REGEV_N = 2048</code> (<code>:29</code>), <code>REGEV_ETA = 2</code> (<code>:33</code>),<br>
+<code>REGEV_PLAIN_BITS = 8</code> (plaintext modulus 256, <code>:38</code>), <code>REGEV_Q = 2_013_265_921</code> (<code>:43</code>),<br>
+<code>MAX_HOMO_ADDS_BEFORE_REFRESH = 64</code> (<code>:60</code>) → C01, C08.</p>
+<h3 id="23-transitions-and-the-proofs-they-carry">2.3 Transitions and the proofs they carry </h3>
+<p><strong>In-channel send.</strong> <code>build_send_token_decrypted</code> (<code>wallet_core.rs:1549, 1625-1641</code>) decrypts the<br>
+sender's <code>before</code> cell, refuses a short balance, and freshly encrypts <code>enc_amount</code> (to the recipient)<br>
+and <code>after</code> (to the sender). The STARK (<code>src/regev/transfer_stark.rs:14-19, 39-50, 181-184</code>;<br>
+purpose <code>ChannelTxDecrypted</code>, domain <strong>IMDS</strong>) proves the decryption under the sender's secret key,<br>
+the ripple-carry conservation <code>before = after + amount</code> with final carry zero, and non-negativity via<br>
+committed bit vectors → C06. The sender signs the <strong>A11</strong> BabyBear hash-sig over the <strong>IMPA</strong><br>
+transaction digest (<code>wallet_core.rs:309-318, 1691</code>) → C07. Co-signers verify A11 against the slot's<br>
+registered <code>(pk_g, pk_b)</code> (<code>:1856-1897</code>) and run <code>InChannelTransferUpdateWitness::verify</code>: H2 = 0,<br>
+chain, accumulator, fund, unallocated and nullifier unchanged, plus the STARK<br>
+(<code>state_update_verifier.rs:410-470</code>) → C10. <code>solo_next_state</code> adds <code>enc_amount</code> homomorphically to<br>
+the recipient, zeroes the sender's <code>pending_adds</code> and raises the recipient's by one<br>
+(<code>wallet_core.rs:1750-1761</code>); <code>require_pending_add_increment</code> refuses a recipient cell at ≥ 64<br>
+(<code>state_update_verifier.rs:1843-1866</code>, used at <code>:544</code> and <code>:1149</code>) → C08. <code>build_refresh</code><br>
+(<code>wallet_core.rs:2189</code>) re-encrypts a cell; the former refresh precondition is retired<br>
+(<code>:1932-1934</code>) → C09.</p>
+<p><strong>Delegate join.</strong> Purpose <code>DelegateJoin</code> (<code>src/bin/channel_member.rs:350</code>): a cosigner-signed state<br>
+raising <code>delegate_count</code>, <code>epoch</code>, <code>state_version</code>, refused when full (<code>:10867, 10906, 10938-10957</code>)<br>
+→ C21. <strong>Token registration</strong>: append-only, injective, ≤ 10, bumps <code>state_version</code><br>
+(<code>balance_state.rs:761-783</code>); a base <code>token_index</code> resolves to one local slot or is refused<br>
+(<code>wallet_core.rs:5556</code>) → C20.</p>
+<p><strong>Inter-channel debit</strong> (<code>build_inter_channel_send_token_at_base_nonce_decrypted</code>,<br>
+<code>wallet_core.rs:2836-2890, 3010-3036</code>): the E-2 statement in decrypted form (domain <strong>IMDU</strong>) with<br>
+<code>sender_delta</code> / <code>receiver_delta</code> both encrypting the public amount (<code>transfer_stark.rs:21-25</code>); the<br>
+base <code>Transfer</code> carries <code>aux_data = tx_leaf</code> (normal send) or the <strong>IMD2</strong> burn descriptor<br>
+(<code>:2914-2961</code>); the 1-tx TxV2 tree root becomes <code>h2_tag</code> (<code>:2967-2971</code>); the head bumps <code>epoch</code>,<br>
+<code>small_block_number</code>, <code>state_version</code>, debits <code>amounts[token_slot]</code>, pushes <code>tx_leaf</code> into the chain<br>
+and the raw <code>tx_hash</code> into the accumulator → C15, C16. A11 for the debit is signed over <strong>IMI5</strong>,<br>
+which binds the <code>SmallBlockRootMessage</code> (domain <strong>IMSB</strong>, <code>channel.rs:828-845</code>, <code>wallet_core.rs:3100</code>);<br>
+the <code>SignedSmallBlock</code> starts with placeholder signatures that <code>attach_small_block_signatures</code><br>
+replaces with the N-of-N set (<code>:3059, 2513</code>) → C17.</p>
+<p><strong>Receiver import and apply</strong> (<code>wallet_core.rs:4720-4768, 4790-4823</code>;<br>
+<code>state_update_verifier.rs:1762-1780</code>): <em>fund import</em> pushes the IMUI leaf, chains <code>tx_leaf</code>, adds the<br>
+amount to <code>channel_fund</code> and <code>unallocated_confirmed_incoming</code>, bumps <code>epoch</code> and<br>
+<code>small_block_number</code>, resets H2 to 0; <em>bundle apply</em> swaps the IMUI leaf for the raw <code>tx_hash</code> at the<br>
+same index with the same siblings, credits the ciphertext, raises <code>pending_adds</code>, lowers unallocated<br>
+→ C18. The base side proves <code>ReceiveTransfer</code> from the source's pre-send balance proof<br>
+(<code>src/live_balance_service.rs:1897, 2107-2134</code>).</p>
+<p><strong>Who may claim an unapplied incoming delta (H1 fix, 2026-10-16).</strong> The receiver wing of <code>tx_leaf</code><br>
+names the receiver twice: by hash-sig identity (<code>receiver_pk_g</code>) and by the Poseidon digest of the<br>
+Regev key the delta is encrypted to (<code>ReceiverBalanceDelta.receiver_regev_pk_digest</code>,<br>
+<code>balance_state.rs::tx_leaf_hash</code>). The sender's co-signers pin that digest to the E-2 recipient key;<br>
+the receiving channel's import refuses a tx whose digest is not the committed key of the slot that<br>
+<code>receiver_pk_g</code> names (<code>state_update_verifier.rs</code>, fund import and bundle apply;<br>
+<code>wallet_core.rs::verify_inter_channel_credit_transition</code> invariant 3b). <code>PostCloseClaimCircuit</code> and<br>
+its late-binding variant rebuild the wing from the digest field of the slot leaf they open, so the<br>
+only slot that can satisfy a residual claim or a late receipt is the one the sender addressed.<br>
+Decryption alone never gave this: a delta encrypted with randomness <code>r = 0</code> decrypts to the same<br>
+amount under every slot key, which is also why the receive-side verifiers now refuse such deltas<br>
+(<code>RegevCiphertext::reject_key_independent</code>) → C18, G13.</p>
+<p><strong>Two-phase commit.</strong> <code>cosign-inter-transfer</code> signs A's <code>InterChannelDebit</code> and B's<br>
+<code>InterChannelFundImport</code> + <code>InterChannelBundleApply</code> in one process after checking spent and replay<br>
+ledgers (<code>channel_member.rs:12006, ~12092-12185</code>); both post-states are fsynced into the<br>
+<code>.inter-transfer-journal</code> PREPARED record before either head is replaced, recovery is an idempotent<br>
+roll-forward (<code>:1501-1522, 2578-2600</code>), and the signing member runs <code>recover-inter-transfers</code> before<br>
+signing anew (<code>api/lib/inter-channel-send.js:161</code>) → C19. The sequence in <code>api/lib/inter-channel-send.js</code><br>
+is: journal commit → <code>producer.postInterChannel</code> → live settle A → <code>installHeadExitKit(A)</code> → live<br>
+receive B → <code>installHeadExitKit(B)</code> (<code>:237-267</code>) → C17.</p>
+<p><strong>Burn.</strong> <code>build_burn_send</code> (<code>wallet_core.rs:3168-3192, 2938-2949</code>) is an inter-channel send to<br>
+<code>BURN_CHANNEL_ID</code> with a padding Regev key as phantom receiver and an <code>ADDRESS_TAG</code> recipient;<br>
+<code>burn_withdrawal_leaf</code> (<code>:4474</code>) rebuilds the withdrawal leaf; the rollup pays it on the withdrawal<br>
+proof plus the nullifier guard (<code>:4510-4520</code>, <code>IntmaxRollup.sol:886, 1856</code>) → C22. The block<br>
+producer runs proving → publishing → paying in the background without holding the channel<br>
+(<code>hosting/wallet/pw-settlement.js:4-31</code>); a burn is accepted only while the block producer's L1<br>
+account covers <code>baseStake + postStake × (unfinalized + posts)</code> plus 0.2 ETH, re-checked before<br>
+signing (<code>settlementFunding</code>, <code>hosting/wallet/</code>) → C23.</p>
+<p><strong>L1 deposit import (one signed head).</strong> <code>build_l1_deposit_import</code> returns one signable<br>
+<code>import_state</code> linked to the pre-deposit head (<code>epoch+1</code>, <code>state_version+1</code>,<br>
+<code>small_block_number+1</code>) with the fund vector, chain, accumulator root and the depositor ciphertext<br>
+all moved and <code>unallocated_confirmed_incoming</code> unchanged; the former fund-import state survives only<br>
+as the unsigned <code>fund_import_leg</code> verification step. <code>verify_l1_deposit_import_transition(prev, record, deposit, import_state, slot, delta)</code> re-derives the leg from <code>prev</code>, verifies it, rebuilds<br>
+the canonical head and requires digest equality; a head chained onto the leg, the leg itself, or a<br>
+head keeping the deposit as an unallocated residue is refused. The signing purpose is<br>
+<code>L1DepositImport</code> (serde alias <code>l1_deposit_bundle_apply</code>); <code>L1DepositFundImport</code> is refused by the<br>
+signing primitive before any ledger lookup ("NOT A SIGNED HEAD"). <code>deposit_recovery</code> validates a<br>
+one-link digest chain (commit <code>9ef32e3c</code>) → G02.</p>
+<p><strong>Deposit admission</strong> (<code>src/bin/channel_member/deposit_capacity.rs:161-266</code>,<br>
+<code>src/channel_credit_safety.rs:255-283</code>, <code>api/lib/deposit-preflight.js:17-29, 71-109</code>,<br>
+<code>api/lib/deposit-spend.js:18-35, 52-122</code>): amount <code>u64 &gt; 0</code>, slot ≤ 1023, token <code>u32</code>, candidate<br>
+slots restricted to the depositor's bound row; a closing or closed channel is refused; for every<br>
+candidate slot <code>pending_adds + reserved + 1 ≤ 64</code> and u64 headroom (<code>can_credit</code>); at most 128<br>
+pending reservations. <code>spendDeposit</code> journals the operation, reserves, signs the raw tx with<br>
+<code>cast mktx</code> through a durable outbox, broadcasts, binds the tx hash, and reuses the saved raw bytes on<br>
+failure → G01. The deposit recipient is a bytes32 tag-1 value (<code>deposit_capacity.rs:102-126</code>), the<br>
+exit recipient is <code>balance.recipients[slot]</code> (<code>deposit-preflight.js:58-63, 96-104</code>) → G03. The<br>
+pipeline (<code>api/lib/deposit-pipeline.js:163-239</code>): verified receipt → producer deposit block →<br>
+propose-only check → live receive → exit kit proved before signing → one signed head → head exit kit<br>
+installed; the reservation becomes a completed tombstone (<code>deposit_recovery.rs:330-345</code>) → G01–G03.</p>
+<h3 id="24-co-signing-and-signature-release">2.4 Co-signing and signature release </h3>
+<p><strong>Purposes.</strong> <code>StateSigningPurpose</code> (<code>channel_member.rs:350-364</code>): <code>Genesis</code>, <code>DelegateJoin</code>,<br>
+<code>InChannelSend</code>, <code>InChannelBatch</code>, <code>BalanceRefresh</code>, <code>InterChannelDebit</code>, <code>InterChannelFundImport</code>,<br>
+<code>InterChannelBundleApply</code>, <code>BurnDebit</code>, <code>TokenRegister</code>, <code>L1DepositImport</code>, <code>CloseFunding</code><br>
+(retired on L1, §2.6). There is no member-set-update purpose → C21.</p>
+<p><strong>Ledger.</strong> <code>ledgered_state_signature</code> keys on (channel, predecessor digest, slot); an exact retry<br>
+returns the stored bytes, a sibling successor is refused with the ANTI-EQUIVOCATION REFUSAL<br>
+(<code>channel_member.rs:968-978, 1388-1408</code>) → C12. The browser worker's<br>
+<code>hosting/wallet/signature-release-ledger.mjs:39-55, 131-169</code> holds the signature until the IndexedDB<br>
+<code>readwrite</code> transaction completes, one successor per (signer, channel, predecessor) → C12.</p>
+<p><strong>Exit kit before signature.</strong> Asset-moving purposes require a prepared exit kit for exactly that<br>
+successor (<code>require_prepared_exit_kit</code>, <code>channel_member.rs:684-701, 376-389</code>); destination credits<br>
+are the exception: they need only the predecessor head's receipt and leave the credited head<br>
+kit-pending until <code>install-exit-kit</code> (<code>:396-401, 632-640, 735-751</code>) → C14.</p>
+<p><strong>Every signer signs only its own slot.</strong> Each sig-cluster member holds its own key and signs only<br>
+its own slot, and every signing purpose goes through the cluster round (<code>api/lib/cluster.js</code>,<br>
+<code>/api/cluster/*</code>, one proposal per round): <code>cosign-partial</code> runs <code>cosign_gate</code> and signs the<br>
+member's own slot; <code>cosign-merge</code> re-verifies each pooled signature with <code>verify_member_signature</code><br>
+and adopts the head, exit code 3 while signatures are missing (<code>channel_member.rs:11383-11448</code>) →<br>
+C11. Timers: warn 60 s (repeated), halt 300 s (mutating routes answer 503), auto-close 86 400 s at<br>
+the last fully signed head via <code>onAutoClose</code> → CLI <code>close</code> with <code>CLOSE_SV</code> (<code>cluster.js:13-34</code>); a<br>
+proposal refused by a member's own gate aborts the round immediately (<code>cluster.js:135-145</code>) → C13.</p>
+<p><em>Deviation of the current code from this rule (to be removed):</em> <code>cosign</code> signs every slot the<br>
+process controls, <code>INTMAX_CLUSTER_SIGN_SLOTS</code> defaults to every controlled slot<br>
+(<code>cluster_sign_slots</code>), and only <code>InChannelSend</code> goes through the cluster round — refresh,<br>
+inter-channel, burn, deposit import and token registration sign every slot on the receiving host<br>
+(<code>channel_member.rs:11392-11409</code>); the duplicate check covers only the declared slot lists<br>
+(<code>cluster.js:64-72</code>). On the testnet deployment (measured 2026-11-25, channel 7) all three<br>
+sig-cluster keys are derived from one key file on one host (<code>cli_members</code>, <code>keys_for</code>).</p>
+<h3 id="25-exit-kit-and-the-backing-statement">2.5 Exit kit and the backing statement </h3>
+<p>A head's <strong>exit kit</strong> is the backing public inputs plus the backing proof; it omits the signed-head<br>
+digest so a successor that only redistributes balances can reuse it<br>
+(<code>src/live_balance_service.rs:316-333</code>) → C14, G17. Its two proofs are the channel's recursive<br>
+<strong>Balance proof</strong> (§2.1) and the <strong>CloseAssetBacking</strong> proof<br>
+(<code>src/circuits/channel/close_asset_backing_circuit.rs</code>), which rebuilds the entire canonical asset<br>
+tree from the empty root and the one ten-token vector, so a scalar commitment or a single-token<br>
+opening is insufficient → G07.</p>
+<p><strong><code>CLOSE_ASSET_BACKING_PUBLIC_INPUTS_LEN = 35</code></strong> (<code>:67</code>):</p>
+<table>
+<thead>
+<tr>
+<th>limbs</th>
+<th>field</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>channel_id</code></td>
+<td>the channel</td>
+</tr>
+<tr>
+<td>1..9</td>
+<td><code>settled_tx_chain</code></td>
+<td>the Balance proof's settled chain → C30</td>
+</tr>
+<tr>
+<td>9..17</td>
+<td><code>token_funds_digest</code></td>
+<td>IMTF over the full registry and vector → C02</td>
+</tr>
+<tr>
+<td>17..25</td>
+<td><code>finalized_extended_state_commitment</code></td>
+<td>the backing root; must be finalized → N13</td>
+</tr>
+<tr>
+<td>25</td>
+<td><code>anchor_block_number</code></td>
+<td><code>public_state.block_number</code> of the Balance proof (u63)</td>
+</tr>
+<tr>
+<td>26</td>
+<td><code>processed_send_block_number</code></td>
+<td>the Balance proof's <code>block_r</code>; ≤ anchor (<code>:146-152</code>) → G12</td>
+</tr>
+<tr>
+<td>27..35</td>
+<td><code>balance_state_commitment</code></td>
+<td>Poseidon of the full Balance public inputs (seeds late receipts, §2.6)</td>
+</tr>
+</tbody>
+</table>
+<p>The composition key is <code>(channel_id, settled_tx_chain, token_funds_digest)</code> and the head's own<br>
+<code>settled_tx_chain</code> and IMTF must equal it (<code>validate_signed_head_backing_composition</code>,<br>
+<code>src/public_close_prover.rs</code>) → C30. Because sends are processed in order (<code>SendTx</code> requires<br>
+<code>tx_block_number ≥ prev.block_r ≥ send_leaf.prev</code>, <code>send_tx_circuit.rs:125-145</code>), <code>block_r ≥ B</code><br>
+holds only if the send at block B was processed; that is why the statement exposes <code>block_r</code> and<br>
+not only the anchor (commit <code>8acbe309</code>) → G12.</p>
+<p><strong>Attestation.</strong> <code>attestSignedHeadBacking(manager, proof)</code> (<code>CloseFundingMaterializer.sol</code>)<br>
+decodes 35 limbs (<code>:577</code>), requires <code>pi[25] &lt; 2^63</code> and <code>pi[26] ≤ pi[25]</code> (<code>:581</code>), and stores the<br>
+greatest processed-send block seen per statement key (<code>signedHeadBackingProcessedSendPlusOne</code>);<br>
+re-attesting the same statement with a later value raises it → G07.</p>
+<p><strong>Head selection</strong> (commit <code>7f129334</code>, backing-root source fixed 2026-11-09): <code>channel_member close</code><br>
+uses the latest head when its exit kit's <code>finalized_extended_state_commitment</code> satisfies<br>
+<code>isFinalizedStateRoot</code>, otherwise walks <code>prev_digest</code> through the signed-head archive<br>
+(<code>.signed-heads/&lt;digest&gt;.json</code>, written by <code>save_state</code> at every N-of-N boundary) and resolves each<br>
+head's kit by its statement key from the content-addressed exit-kit archive, closing the newest<br>
+predecessor whose kit root is finalized; the chosen head's N-of-N and its envelope are re-verified<br>
+and the fallback is announced on stderr; <code>CLOSE_HEAD_FALLBACK=off</code> opts out; no head or kit is ever<br>
+fabricated (<code>resolve_close_head</code>, <code>choose_close_head</code>). Before the fix the selector tested<br>
+<code>channel_fund.intmax_state_root</code>, which every transition carries unchanged from genesis, so the<br>
+fallback never triggered. The delegate does the same from its vaults before<br>
+<code>requestCloseAsParticipant</code> and pins the chosen head (<code>node/delegate/branches/exit.js</code>) → G16, C25.</p>
+<p><strong>No signature waits for Ethereum</strong> (2026-11-25): <code>enforce_exit_kit_before_signature_release</code><br>
+consults no L1. The block producer publishes the pending validity candidate after every deposit<br>
+import, inter-channel debit and burn (<code>wallet-l1.publishLater</code>) → C14. The 2026-11-09 gate that<br>
+refused every successor of a head whose block was not finalized (<code>HEAD BACKING NOT FINALIZED</code>) is<br>
+removed; see §2.12.</p>
+<h3 id="26-settlement-contracts-manager-and-materializer">2.6 Settlement contracts: Manager and Materializer </h3>
+<p><strong>Deployment.</strong> <code>ChannelSettlementManager</code> constructor: channel id, block-proposer slot and key,<br>
+delegate count, participant root, challenge period, verifier, registry (the rollup), materializer and<br>
+2..8 member bindings (<code>ChannelSettlementManager.sol:845-870</code>, line numbers at <code>5382bebd</code>). On chains<br>
+other than 31337 a challenge period under 86 400 s reverts (<code>:881-883</code>; repeated by <code>releaseRuntime</code>,<br>
+<code>:829-833</code>) → G20. The IMCM member-set commitment must equal the rollup's<br>
+<code>channelMemberSetCommitment</code> (<code>:944-963</code>) → N27. The participant root is a depth-20 tree of<br>
+<code>keccak(IMPR ‖ uint32 slot ‖ pkG ‖ recipient)</code> (unused leaves zero) (<code>:934-944, 966-968</code>); <code>activeDelegateCount</code> is a floor:<br>
+the verifier rejects close-PI limb 94 below it and sets no ceiling (<code>:661-672</code>,<br>
+<code>ChannelSettlementVerifier.sol:229-238</code>) → C21. <code>IntmaxRollup.registerSettlementManager</code> installs the<br>
+materializer once and calls <code>bindManager</code>, which requires a finalized rollup head and seeds<br>
+<code>lastPostedBlock</code> with it (<code>IntmaxRollup.sol:782-810</code>, <code>CloseFundingMaterializer.sol:273-295</code>) → G04.<br>
+<code>recordPost</code> refuses a frozen or exited channel and journals the per-channel predecessor;<br>
+<code>rollbackPost</code> restores it in descending order (<code>:331-349</code>) → G05.</p>
+<p><strong>Trust boundary of the exit satellite (H2 fix, 2026-10-16).</strong> The rollup never verifies the code of<br>
+the materializer or of a Manager: <code>registerSettlementManager</code> learns the materializer from the<br>
+registering Manager's own getter, <code>bindManager</code> accepts any contract whose getters answer, and<br>
+<code>creditChannelExit</code> honours whoever occupies the set-once slot. Two rules now confine what that trust<br>
+can reach. First, the slot can be filled only while the rollup holds no escrow (<code>totalEscrowed == 0</code><br>
+and no ERC-20 index registered, <code>registeredTokenCount == 0</code>); a depositor reads<br>
+<code>channelExitMaterializer()</code> and audits the one contract that will ever move the escrow, and a<br>
+deployer key cannot later point a live rollup at a satellite of its choosing. Second,<br>
+<code>_materialize</code> re-hashes the Manager-reported <code>(registry, amounts)</code> into the IMTF token-funds digest<br>
+and requires it to equal the digest of the verified CloseAssetBacking statement, so a Manager that<br>
+lies about <code>finalizedChannelFundAmount</code> credits nothing: the amounts paid are exactly the fund vector<br>
+the channel's own Balance proof attests. Codehash pinning was not used because both contracts carry<br>
+immutables, which make the runtime code hash differ per deployment → N25, G07.</p>
+<p><strong>Statuses</strong> <code>Active → ClosePending → Closed</code>; materializer <code>frozenGeneration</code> (0 or g) and the<br>
+<code>materializedChannelExit</code> latch.</p>
+<p><strong>Freeze.</strong> <code>requestClose</code> requires <code>isMemberRecipient[msg.sender]</code> (<code>:1046-1056</code>);<br>
+<code>requestCloseAsParticipant(slot, pkG, siblings, nonce, hcv)</code> proves <code>(slot, pkG, msg.sender)</code> against<br>
+the participant root (<code>:1065-1078</code>); both must name the current <code>currentCloseFreezeNonce</code> and<br>
+<code>highestCancelledRevivedStateVersion</code> exactly (<code>:1049-1053</code>). <code>_requestClose</code> bumps<br>
+<code>closeRequestGeneration</code> and the freeze nonce, sets ClosePending and calls <code>freezeFromManager</code><br>
+atomically (<code>:1080-1094</code>; <code>CloseFundingMaterializer.sol:298-310</code>) → G06.</p>
+<p><strong>Intent.</strong> <code>submitCloseIntent(intent, compactProof)</code>: ClosePending, <code>now ≥ requestedAt + GRACE_BEFORE_PROCESS_SECS (600)</code> (<code>:565, 1164-1182</code>), current freeze nonce, horizon fixed at<br>
+<code>now + 2 × challengePeriod</code>. <code>CHALLENGE_PERIOD_SECS = 86 400</code> (floor; <code>:197, 580</code>),<br>
+<code>MIN_CLOSE_RESPONSE_SECS = 3 600</code> (<code>:617</code>). Deadline = min(now + challengePeriod, horizon), floored<br>
+at now + minResponse and capped at horizon + minResponse (<code>:1236-1251</code>). The close proof (103 limbs,<br>
+<code>ChannelSettlementVerifier.sol:40</code>) is bound to the member-set commitment, <code>member_count</code> (limb 93,<br>
+exact) and the delegate floor (limb 94) (<code>:1866-1901</code>); limbs 95..102 (IMTF) must have an attested<br>
+backing (<code>requireSignedHeadBacking</code>, <code>:1836-1841</code>) whose processed-send block is ≥ <code>lastPostedBlock</code><br>
+(<code>CloseFundingMaterializer.sol</code> after <code>8acbe309</code>) → G07, G12. Metadata must be canonical:<br>
+<code>closeNonce == closeFreezeNonce</code>, <code>snapshotMediumBlockNumber == 0</code>, <code>burnTxHash == 0</code><br>
+(<code>:1847-1853</code>); the fund state root must be finalized (<code>:1806-1808</code>). Close id =<br>
+<code>keccak(IMCS ‖ channelId ‖ finalChannelStateDigest ‖ closeFreezeNonce)</code> (<code>:1798-1802</code>).</p>
+<p><strong>Challenge.</strong> A replacement must land by the deadline and by horizon + minResponse, carry the<br>
+current freeze nonce and be strictly newer in <code>(epoch, stateVersion)</code> (<code>:1113-1163, 1912-1915</code>)<br>
+→ G08. <strong>Cancel</strong> needs a cancel proof (29 limbs) for a revived version above the pending one and<br>
+above <code>highestCancelledRevivedStateVersion</code> (<code>:1291-1369</code>); it restores Active, clears the pending<br>
+close, decrements the freeze nonce by one and unfreezes the materializer (<code>:1373-1451</code>); it never<br>
+lowers <code>closeRequestGeneration</code> or the revived-version floor (<code>:1373-1378</code>) → G09.</p>
+<p><strong>Finalize.</strong> <code>finalizeCloseGuarded(expectedDigest, expectedGeneration)</code> is permissionless; deadline<br>
+strictly passed (<code>:1473-1494</code>); it stores digests, H1, settled chain, accumulator root, adds each<br>
+slot amount to <code>finalizedChannelFundAmount[baseToken]</code>, stores IMTF and sets Closed (<code>:1495-1536</code>)<br>
+→ G10.</p>
+<p><strong>Materialize.</strong> <code>materializeSignedHead(manager, backingProof)</code> is permissionless: attested proof,<br>
+settled chain and IMTF equal to the finalized ones, frozen and matching generation, Closed, not<br>
+exited, finalized backing root, anchor ≤ finalized head, processed-send block ≥ <code>lastPostedBlock</code><br>
+(<code>CloseFundingMaterializer.sol:421-438, 500-517</code> plus <code>8acbe309</code>); it sets the latch first, then<br>
+calls <code>rollup.creditChannelExit</code> per nonzero token (<code>:533-537</code>) and saves <code>lateBalanceStateCommitment</code><br>
+from limbs 27..35 → G11, G12.</p>
+<p><strong>Claims.</strong> <code>submitWithdrawalClaim</code> (50-limb E-3 proof, <code>ChannelSettlementVerifier.sol:57</code>):<br>
+Closed, finalized digest, active token slot, unused nullifier, verified against<br>
+<code>finalizedBalanceStateH1</code> (<code>:1557-1603</code>); the recipient is the claimant's leaf recipient in the signed<br>
+H1, for delegates alike (<code>:1830-1845</code>) → G13, C24. <code>_accrueWithdrawal</code> enforces<br>
+<code>totalWithdrawn ≤ finalizedChannelFundAmount + lateIncomingFundAmount</code> per token and one payout per<br>
+nullifier (<code>:1652-1660</code>) → G13, G14. <code>pullChannelTokenFunds(token)</code>: Closed and materialized, pulls<br>
+exactly <code>cap − received</code>, reverts on any balance-delta mismatch, token 0 native (<code>:1689-1727</code>) → G15.<br>
+<code>claimWithdrawalCredit(bytes32)</code> pays one record to <code>msg.sender == payout.recipient</code>, capped by<br>
+<code>receivedChannelFunds</code>, deleting the record before the transfer (<code>:1733-1771</code>) → G13.<br>
+<code>submitPostCloseClaim</code> (58 limbs, version 2): IMCK nullifier from (closeId, incomingTx, receiverPkG),<br>
+proof against H1 and the accumulator root, same cap (<code>:503, 1618-1641</code>) → G14.<br>
+<code>claimLateIncoming(manager, proof)</code> on the materializer (59 limbs, limb 58 = 1): closeId, H1, cursor<br>
+commitment at limbs 17..25, finalized root at 33..41, anchor window, unused per-channel nullifier,<br>
+registered token, nonzero recipient and amount; it advances the cursor to limbs 25..33, credits<br>
+rollup escrow and calls <code>creditLateIncoming</code> with an <strong>IMLC</strong> claim key<br>
+(<code>keccak(0x494d4c43 ‖ channelId ‖ closeId ‖ nullifier)</code>), which raises <code>lateIncomingFundAmount</code><br>
+(<code>CloseFundingMaterializer.sol:443-485</code>, Manager <code>:1645-1650</code>) → G14.</p>
+<p><strong>Retired entry points</strong> (always revert): <code>submitSpecialClose</code> (<code>:1287-1289</code>),<br>
+<code>submitLateOutgoingDebitCorrection</code> (<code>:1465-1467</code>), <code>authorizeCloseFunding</code> (<code>:1666-1668</code>),<br>
+<code>materializeNative</code> / <code>materializeERC20</code> (<code>CloseFundingMaterializer.sol:617-635</code>);<br>
+<code>applyMemberSetUpdate</code> no longer exists (<code>:1020-1022</code>) and the producer refuses member-set updates<br>
+(<code>src/bin/block_producer_service.rs:43, 944-954</code>) → G18, C21.</p>
+<p><strong>Keyless publication.</strong> <code>public_close_prover</code> builds close proofs from the public backing artifact<br>
+and uses no wallet keys (<code>src/bin/public_close_prover.rs:1, 24-30</code>); <code>public_close_publisher</code><br>
+journals attest → submit → finalize → materialize and fsyncs each raw transaction before broadcast<br>
+(<code>src/public_close_publisher.rs:1-8, 208-267</code>); its readiness check is read-only and point-in-time<br>
+(<code>:8152-8161</code>). The delegate refuses a new participant freeze unless readiness for the exact head,<br>
+manager and freeze nonce passes (<code>node/delegate/participant-close.js:413-425</code>) → G17.</p>
+<h3 id="27-invariants-the-design-relies-on-where-each-is-enforced">2.7 Invariants the design relies on (where each is enforced) </h3>
+<table>
+<thead>
+<tr>
+<th>invariant</th>
+<th>enforced by</th>
+<th>overview</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>one successor per predecessor per signer key</td>
+<td>native ledger, browser fence (§2.4)</td>
+<td>C12</td>
+</tr>
+<tr>
+<td>no in-channel signature on a kit-pending head</td>
+<td><code>require_prepared_exit_kit</code> (§2.4)</td>
+<td>C14</td>
+</tr>
+<tr>
+<td>a head closes only with its exact fund vector</td>
+<td>IMTF in IMCH + 35-limb backing (§2.5)</td>
+<td>G07</td>
+</tr>
+<tr>
+<td>a pre-burn head cannot close after the burn posts</td>
+<td>processed-send block ≥ <code>lastPostedBlock</code> (§2.5, §2.6)</td>
+<td>G12</td>
+</tr>
+<tr>
+<td>a burn cannot post after a freeze</td>
+<td><code>recordPost</code> reverts the whole post (§2.1, §2.6)</td>
+<td>G05, G12</td>
+</tr>
+<tr>
+<td>each nullifier pays once</td>
+<td>rollup <code>_consumeWithdrawalGuard</code>, Manager <code>_accrueWithdrawal</code></td>
+<td>N21, G13</td>
+</tr>
+<tr>
+<td>an incoming delta is claimable only by the addressed slot</td>
+<td>receiver key digest in the tx-leaf wing, rebuilt from the opened slot leaf (§2.3)</td>
+<td>C18, G13</td>
+</tr>
+<tr>
+<td>per-token caps</td>
+<td><code>finalizedChannelFundAmount (+ lateIncomingFundAmount)</code></td>
+<td>G10, G14</td>
+</tr>
+<tr>
+<td>only the materializer moves escrow to a Manager</td>
+<td><code>creditChannelExit</code> caller check</td>
+<td>N25</td>
+</tr>
+<tr>
+<td>the materializer is fixed before any escrow exists</td>
+<td>install window in <code>registerSettlementManager</code> (§2.6)</td>
+<td>N25</td>
+</tr>
+<tr>
+<td>a materialized fund vector is the proof-attested one</td>
+<td>IMTF recompute in <code>_materialize</code> (§2.6)</td>
+<td>G07</td>
+</tr>
+<tr>
+<td>no intermediate signed deposit head</td>
+<td>single <code>L1DepositImport</code> head (§2.3)</td>
+<td>G02</td>
+</tr>
+<tr>
+<td>the newest backable head is the one closed</td>
+<td><code>close</code> head fallback (§2.5)</td>
+<td>G16</td>
+</tr>
+</tbody>
+</table>
+<h3 id="28-open-items-carried-from-the-fixes-owner-decisions">2.8 Open items carried from the fixes (owner decisions) </h3>
+<ul>
+<li><strong>Stranded L1 deposit (item A) — implemented 2026-11-10 (§2.11, G23).</strong> Decisions taken by the<br>
+owner: payee = the L1 <code>depositor</code>; amounts above u64 are refused on chain; the prover is any holder<br>
+of the private Balance state, which C33 makes the whole sig-cluster; the materializer gains a 4th<br>
+constructor argument, so N34 makes this a rollup redeploy (accepted); the late-deposit config joins<br>
+the deploy-time exports next to late-incoming (no checked-in proof fixture).</li>
+<li><strong>Browser signers hold no exit kit (item E) — rule (a) adopted 2026-11-10 (C32).</strong> Every<br>
+sig-cluster has a daemon signer; a browser is a delegate and never co-signs state in the shipped<br>
+flow (<code>create_channel</code> seats the CLI cosigners at <code>0..cli_cosigner_count()</code>, <code>wallet_cosign</code><br>
+refuses delegate slots). The rule is now explicit and enforced in the CLI; browser signers still<br>
+hold no kit themselves, so a G17 exit by a browser user goes through a daemon signer's kit.</li>
+<li><strong>Burn payout liveness (item B) — closed by C33 (2026-11-10).</strong> The payout proof needs the private<br>
+Balance state; every cluster host now holds it, and the burn is not reported live before a peer<br>
+acknowledged the post-burn state. Whether the base withdrawal relation should drop the<br>
+Balance-proof dependency altogether remains a possible simplification, not an open hole.</li>
+<li>The CloseAssetBacking VK rotates with the 35-limb statement; the checked-in<br>
+<code>close_asset_backing_*</code> fixtures and the pinned adapter must be regenerated per<br>
+<a href="tasks/regen-and-redeploy-runbook.md">the regeneration runbook</a> before any deployment<br>
+(<code>DeployCloseCli</code> refuses <code>backingPublicInputCount != 35</code>).</li>
+<li>Whether to add a second on-chain layer refusing a close whose unallocated residue is not covered<br>
+by IMUI leaves (the Manager cannot distinguish the heads by statement key; the structural fix<br>
+removed the head instead).</li>
+<li>The frozen-channel sub-block refusal in the publisher is a manual stop for the block producer, not<br>
+an automatic rebuild of the candidate; the journal format makes rebuilding unsafe today.</li>
+<li>The late-incoming adapter is checked at deployment only for pinning, not for its configuration<br>
+digests; cross-lane (residual + late) real-proof tests do not exist yet.</li>
+<li>Consolidated cryptographic review of 2026-10-16 (reviewed commit <code>0a2f5a28</code>): C01 was closed by<br>
+the C1 circuit fix. Landed afterwards on this branch: C02 (the CLI co-sign gate, the batch<br>
+verifier and the browser <code>wallet_cosign</code> run the full public verification before any recipient<br>
+decryption, via <code>verify_send_transition_as_recipient</code> / <code>verify_slim_send_tx_as_recipient</code>);<br>
+C04 (member keys and <code>enc_amount</code> are validated before any asserting digest in<br>
+<code>verify_snapshot_structure</code>, <code>verify_send_transition</code>, <code>verify_slim_send_tx</code> and the producer<br>
+registration check); C05/C06/C07 in the vendored <code>p3-merkle-tree</code> 0.5.3 (binary path length<br>
+and cap size derived from the declared dimensions, every matrix must be injected before the<br>
+cap, salts must have exactly <code>SALT_ELEMS</code> elements); C03 in the vendored <code>p3-fri</code> 0.5.3 (the<br>
+proof-derived arity schedule is bounded with checked arithmetic before any sampling); C08<br>
+(fallible BN128 hash decoding); C09/C10 (secret-derived Falcon temporaries and the Regev<br>
+secret key / amount witness are erased on drop and redacted in <code>Debug</code>). Closed on 2026-10-17:<br>
+the salt/mask RNG-clone correlation (<code>regev_plonky3</code> is vendored at<br>
+<code>vendor/regev-plonky3-5495eda</code>; the hiding config derives one ChaCha20 child per purpose) and the<br>
+ignored <code>eta</code> (<code>RegevParams::validate</code> rejects <code>eta != 2</code>; <code>REGEV_ETA == 2</code> is a compile-time<br>
+assertion). The two pre-existing dependency repairs the review named (Regev NTT singleton,<br>
+<code>p3-dft</code> view reconstruction) are landed. Still open, unreachable from production: the N &gt; 2 MMCS<br>
+schedule binding (every production MMCS is binary).</li>
+<li>Pass-2 "B-series" items closed with minimal changes on 2026-10-16: the U63 comparison gadgets are<br>
+bit-wise (no modular wrap of <code>block_r</code>); an inter-channel debit or import must carry the fund's<br>
+<code>channel_id</code> and <code>intmax_state_root</code> unchanged (nothing re-pins the root after genesis — see §2.5,<br>
+it is not a finality signal); the<br>
+deposit-import head builder refuses a credit into a cell already holding<br>
+<code>MAX_HOMO_ADDS_BEFORE_REFRESH</code> credits; the rollup records a channel post only for a sub-block<br>
+that names a signer (an all-zero <code>keyIds</code> block can neither be refused by a frozen channel nor<br>
+move its <code>lastPostedBlock</code>); the <code>diagnostics</code> probe uses the decrypted E-1. Left as they were:<br>
+the Verifier's missing delegate-count ceiling (owner decision of 2026-09-29, pinned by a test),<br>
+the EIP-7825 margin, one-transaction truncation, and the late-incoming cursor stall — each a<br>
+design change, not a line fix. The STARVED classification was fixed on 2026-10-17 (→ N32; submodule<br>
+<code>7437d3d5</code>).</li>
+<li>EIP-7825 (measured 2026-10-16): <code>submitCloseIntent</code> with the real 103-limb close proof costs<br>
+19,073,837 gas including intrinsic (<code>ManagerCloseGas</code>), under the 20M envelope but above the<br>
+2^24 = 16,777,216 per-transaction cap of Fusaka chains; <code>withdrawNative</code> and multi-block finalize<br>
+are in the same situation. Fraud proofs were brought under the cap (<code>aa03f0c0</code>).</li>
+<li>Wallet-core soundness review (2026-10-18, static, six reviewers): no Critical/High. Fixed on<br>
+2026-10-19 (→ C31, G21): record/state participant-count agreement, per-slot <code>pk_g</code> binding of a<br>
+presented member list (snapshot, debit gate, aggregate manifest), bounded accumulator<br>
+deserialization, and the L1 import gate's accumulator root. Left as design items: a zero-amount<br>
+send is a valid transition and consumes one unit of the recipient's credit budget (64 such sends<br>
+force a refresh); a cell credited past 2^64 base units can no longer be decrypted by its owner and<br>
+nothing caps credits at that bound (the sender must give the value away); <code>verify_all_signatures</code><br>
+tolerates duplicate or extra signature entries that the close prover later refuses (liveness); the<br>
+inter-channel send witness does not pin <code>small_block_number + 1</code> (the producer refuses the head);<br>
+the integrated <code>withdraw</code> flow registers synthetic recipients and exactly three signers.</li>
+<li>Follow-up reviews of <code>src/common</code>, <code>src/utils</code>, <code>src/ethereum_types</code> (2026-10-17, 13 records): all<br>
+closed on 2026-10-20 (<code>861d44c5</code>) → C34; regressions in<br>
+<code>src/common/follow_up_review_2026_10_19_tests.rs</code>. None was an end-to-end forgery.</li>
+<li>Formal-verification bookkeeping is behind the code: the Lean source manifest<br>
+(<code>doc/audit/lean-current-source-manifest.json</code>) reports 60 of 497 files drifted (already drifted<br>
+at the branch base for <code>IntmaxRollup.sol</code>), and the submodule's <code>paper/mle_whir_v1_security.md</code><br>
+addendum still presents the retired 128-bit profile as current while the schema is target 105<br>
+(aggregate 101.53 bits at 21 variables). Neither affects the code; both need the Lean line's<br>
+refresh.</li>
+<li>Deployment order is now a contract rule: the settlement stack (<code>registerSettlementManager</code>, which<br>
+installs the exit materializer) must be registered before the first deposit and before<br>
+<code>registerToken</code>; a rollup that already holds escrow can never receive an exit materializer and<br>
+must be redeployed with the settlement stack. The deployer key keeps every other power listed in<br>
+§2.1 (producer whitelist, channel and token registration).</li>
+</ul>
+<h3 id="29-changes-since-7f129334-2026-10-15--2026-10-20">2.9 Changes since <code>7f129334</code> (2026-10-15 → 2026-10-20) </h3>
+<p>Grouped by the Overview lines they realise; commit ids are on <code>claude/abstract-detail-spec-audit-738841</code><br>
+(the same patches are on <code>claude/bold-hertz-0f2708</code>).</p>
+<ul>
+<li><strong>Circuits / contracts, pass 1:</strong> <code>f5f14ff4</code> aggregated-list verifier data bound, tx index pinned to<br>
+the channel id, sender proof ordered (C1 → N11); <code>aa03f0c0</code> fraud proofs under the EIP-7825 cap,<br>
+reporter paid from the bond (C3 → N15, N33); <code>5957f094</code> decrypted-only E-1/E-2 (C2 → C32).</li>
+<li><strong>Settlement, pass 3:</strong> <code>60df5b5e</code> post-close / late-incoming claim slot bound to the receiver's<br>
+Regev key (H1 → C35, G14); <code>3ef40ed8</code> materialized amounts bound to the backing proof, exit<br>
+materializer installable only before escrow (H2 → G22, N34); <code>3fc6e5e9</code> per-slot Regev digest must<br>
+be the slot member's key, burns exempt from the key-independent rejection (M1 → C31).</li>
+<li><strong>Cryptographic review 2026-10-16:</strong> <code>cb6cbe28</code> verify before decrypt, validate before digest<br>
+(C02, C04 → C10); <code>bd4fa490</code> fallible BN128 decoding, zeroized secrets (C08–C10); <code>702c8c88</code><br>
+vendored <code>p3-merkle-tree</code> / <code>p3-fri</code> boundary checks (C03, C05–C07); <code>36ebfac0</code> independent hiding<br>
+randomness and <code>eta == 2</code> (→ C33); <code>78f90a0a</code> NTT singleton and DFT view repairs.</li>
+<li><strong>B-series:</strong> <code>ff6ca4b4</code> bit-wise U63 comparators, fund identity pinned across inter-channel<br>
+transfers, 65th credit refused (→ N20, C08, C18); <code>fe3ecf8f</code> unsigned sub-block is not a post (→ N31).</li>
+<li><strong>Cohort and guards:</strong> <code>5f1946da</code> regenerated wire-v3 cohort, <code>RegisterTokens</code> deploy-order rule,<br>
+<code>pw_close_intent</code> family retired (→ N34, N35); <code>67ccfe26</code> forge guard green (C-2 pin became a<br>
+feasibility-gated liveness floor; the dead duplicate-row probe became a distinct-rows check);<br>
+submodule <code>fa7b0d5d</code>, <code>7437d3d5</code> (HEAD soundness review, STARVED classification → N32).</li>
+<li><strong>Wallet core:</strong> <code>717abffd</code> snapshot counts and <code>pk_g</code> binding, bounded tree deserialization, L1<br>
+import root bound to the co-signer's tree (→ C31, C34, G21); <code>2cf2c7b6</code> ported settlement / codec /<br>
+U63 tests and the late-incoming connection certificate.</li>
+<li><strong>Follow-up reviews:</strong> <code>861d44c5</code> canonical decoders, atomic block application, native Merkle index<br>
+domain, indexed-tree sentinel, canonical Poseidon limbs, fallible hash-chain APIs, removed the<br>
+unsound <code>U256 → Fq</code> conversion, non-truncating witness extraction (→ C34).</li>
+</ul>
+<h3 id="210-changes-of-2026-11-09-review-items-ae-fund-loss-at-close">2.10 Changes of 2026-11-09 (review items A–E: fund loss at close) </h3>
+<p>A code review of <code>main</code> (<code>6820a636</code>) reported five findings; A–D were confirmed by reading the code<br>
+and D, C and B were fixed minimally (E, the browser co-signers' lack of exit kits, is unverified and<br>
+untouched). Unit tests: <code>cargo test --bin channel_member</code> 94 passed; no devnet, end-to-end or browser run<br>
+was performed for these changes.</p>
+<ul>
+<li><strong>D — G16 fallback never triggered (fixed).</strong> <code>choose_close_head</code> tested<br>
+<code>channel_fund.intmax_state_root</code>, which <code>setup-backing</code> pins once at genesis and every transition<br>
+builder carries unchanged (<code>..prev.channel_fund.clone()</code> in the debit, fund-import, bundle-apply<br>
+and deposit-import builders), so the root was always finalized and <code>close</code> always chose the<br>
+latest head. The selector now tests the exit kit's <code>finalized_extended_state_commitment</code><br>
+(<code>CloseHeadLink.backing_root: Option&lt;Bytes32&gt;</code>); <code>save_state</code> archives every N-of-N head in<br>
+<code>.signed-heads/&lt;digest&gt;.json</code>; the walk resolves each head's kit by statement key and re-verifies<br>
+the chosen head's N-of-N and envelope (<code>resolve_close_head</code>, §2.5) → G16, C25.</li>
+<li><strong>C — payments on an unposted debit (fixed for daemon signers).</strong> No signing path consulted L1, and the<br>
+block producer published validity candidates only from the burn settle route, so a channel kept signing<br>
+in-channel sends on top of a debit/import head whose block was not on Ethereum; had that block<br>
+never posted, <code>close</code> would fall back and every such payment would roll back. The H2=0 reuse path<br>
+now requires the durable head's kit root to be <code>isFinalizedStateRoot</code><br>
+(<code>require_durable_head_backing_finalized</code>, cached in <code>SignerExitKitReceipt.backing_root_finalized</code><br>
+once true), refusing with <code>HEAD BACKING NOT FINALIZED</code>; the block producer publishes the pending<br>
+candidate after every deposit import, inter-channel debit and burn (<code>wallet-l1.publishLater</code>) and<br>
+the signing member maps the refusal to a 409 (<code>backingPendingHint</code>) → C14, C25. Second pass (same day): the gate runs for<br>
+EVERY purpose except genesis and delegate join whenever the durable head has an installed<br>
+receipt, so a deposit import, debit, burn, token registration or inter-channel credit cannot be<br>
+stacked on an unfinalized head either (a deposit stacked on an unposted debit would otherwise be<br>
+stranded at close like item A). Consequence, for the owner: in-channel sends pause after each<br>
+asset-moving head until its block is proved and finalized on L1 (not measured). <strong>Removed on<br>
+2026-11-25 by owner decision (§2.12): no signature waits for L1.</strong> Not covered: the<br>
+browser signer (<code>wallet_cosign</code>, <code>src/wasm_wallet.rs</code>) consults no L1 and holds no kit, so a<br>
+sig-cluster made only of browser signers has no gate — this is item E (below). A block producer<br>
+without <code>producer/wallet-l1.json</code> cannot publish and its channels stay refused after the first<br>
+asset-moving head.</li>
+<li><strong>B — burn payout depends on the Balance-state holder (mitigated).</strong> The withdrawal proof needs the channel's<br>
+Balance proof (<code>SingleWithdawalWitness</code>), so only its holder can produce it. Once produced, the<br>
+burner can finish alone: <code>GET /api/v1/channel/:ch/partial-withdrawal/payout-receipt</code><br>
+(<code>api/server.js</code> routes) and <code>GET /api/pw-payout-receipt?channel=N</code> (<code>hosting/wallet/</code>) return<br>
+<code>pw_artifacts.json</code>, <code>pw_producer.json</code> and <code>burn_cosigned.json</code>; the wallet's withdrawal panel<br>
+links to it from the burn on; <code>pw-finalize</code> accepts <code>ROLLUP</code> in place of <code>channel_backing.json</code>.<br>
+Finishing still needs forge, <code>contracts/script/RunPartialWithdrawalPayout.s.sol</code> and an L1 key.<br>
+Not covered: the EC2 co-sign-only demo host without forge (<code>hosting/wallet/</code>) and the window in<br>
+which the Balance-state holder stops before proving; the redesign is an owner decision (§2.8).</li>
+<li><strong>A — stranded L1 deposit (not fixed).</strong> Confirmed: <code>CloseFundingMaterializer</code> has no deposit<br>
+lane, so a deposit that one co-signer never imports is paid by nothing after close. The proposed<br>
+<code>claimLateDeposit</code> lane and the decisions it needs are in §2.8; it needs a new pinned adapter and<br>
+the Materializer constructor to change, so it is not a minimal fix.</li>
+<li><strong>E — exit kits live only with the daemon (not fixed).</strong> Browser co-signers receive no kit and<br>
+verify none; a unilateral exit (G17) therefore depends on a daemon signer or a delegate's daemon.<br>
+Options are listed in §2.8.</li>
+<li>The spec text that said an L1 deposit import re-pins <code>intmax_state_root</code> was wrong (nothing<br>
+re-pins it) and is corrected in §2.9.</li>
+</ul>
+<h3 id="211-changes-of-2026-11-10-items-a-b-e-closed-late-deposit-cluster-held-state-daemon-signer">2.11 Changes of 2026-11-10 (items A, B, E closed: late deposit, cluster-held state, daemon signer) </h3>
+<p>Owner decisions of 2026-11-10: refund the depositor; refuse deposits above u64; the whole<br>
+sig-cluster holds the private Balance state (no single host holds it); rule (a) for item E; a rollup<br>
+redeploy is acceptable.</p>
+<ul>
+<li><strong>G23 late-deposit lane.</strong> Circuit <code>src/circuits/channel/late_deposit_circuit.rs</code><br>
+(<code>LateDepositCircuit::new(balance_vd)</code>, 49 public inputs: channel | prev Balance commitment | next<br>
+Balance commitment | ExtendedPublicState commitment | anchor block | deposit nullifier | depositor<br>
+(5 limbs) | token | amount (8 U256 limbs) | version 1; embeds <code>ReceiveDepositTarget</code>, pins the<br>
+Balance VD, no spend/binding VDs). Host <code>src/late_deposit.rs</code> (<code>prepare_deposit</code>,<br>
+<code>PreparedLateDeposit { statement, compact_proof, mle_json, mle_config_json }</code>,<br>
+<code>export_late_deposit_mle_config</code>) and <code>src/bin/export_late_deposit_config.rs</code>. Live service:<br>
+<code>late_deposit_checkpoint</code> picks the Balance generation whose commitment equals the materializer's<br>
+late cursor — the current disk, or a <em>retained pre-receive generation</em> that<br>
+<code>receive_deposit_unbound</code> now keeps (snapshot v5, <code>retained_pre_receive</code>, at most 64, with the<br>
+deposit request and salt) — and <code>prepare_late_deposit</code> reconciles the deposit leaf against the<br>
+producer, checks the recipient derives from the salt, anchors at the producer head and proves.<br>
+Daemon command <code>livePrepareLateDeposit</code>; the sig-cluster member's routes <code>POST /api/late-deposit/prepare</code> (reads the<br>
+close id, finalized H1 and late cursor from the settlement contracts, writes<br>
+<code>ch&lt;N&gt;/late_deposit_&lt;nullifier&gt;.json</code> 0600) and <code>POST /api/late-deposit/claim</code> (sends<br>
+<code>claimLateDeposit(manager, compactProof)</code> from any L1 account; the credit goes to the depositor). Contract:<br>
+<code>CloseFundingMaterializer.claimLateDeposit</code> with the 4th constructor adapter<br>
+<code>lateDepositMleVerifier</code> (env <code>LATE_DEPOSIT_VERIFIER</code>, <code>LATE_DEPOSIT_MLE_CONFIG_PATH</code>; scripts<br>
+<code>DeployLateDepositVerifier.s.sol</code>, <code>PrepareLateDeposit.s.sol</code>); same <code>lateBalanceStateCommitment</code> /<br>
+<code>lateBalanceAnchorBlock</code> / <code>lateReceiveNullifierUsed</code> cursor as late-incoming; amount limbs 0..6<br>
+must be zero; credits <code>rollup.creditChannelExit(depositor, token, amount)</code>; claim-key domain<br>
+<code>IMLD</code>. CLI deploy plumbing (<code>SettlementDeploymentIntent.late_deposit_verifier</code>, plan digest over<br>
+the config, 4-address constructor encoding and read-back) and the hosting scripts<br>
+(<code>rebuild-public-rollup.sh</code>, <code>public-chain-rehearsal.sh</code>, <code>bootstrap-real-chain.js</code>) carry the<br>
+new adapter. Not covered: a deposit still pending in <code>_pendingDepositHashChain</code> (no posted,<br>
+finalized block after it) cannot be claimed until the producer posts one; a UI for the lane.</li>
+<li><strong>C33 cluster-held private state.</strong> <code>api/lib/live-replica.js</code>: after every deposit import,<br>
+inter-channel debit/credit and burn the driving host ships <code>producer/journal.json</code>,<br>
+<code>producer/live/channel-&lt;N&gt;/balance.snapshot</code> and the channel sidecars to each<br>
+<code>INTMAX_CLUSTER_PEERS</code> host (<code>POST /api/cluster/live-replica</code>, HMAC-SHA256 under<br>
+<code>INTMAX_CLUSTER_SECRET</code>, generation-monotone, stored 0600 under <code>INTMAX_REPLICA_ROOT/&lt;host&gt;</code>);<br>
+the burn waits for one acknowledgement before it is reported live, <code>GET /api/deposit-info</code> is<br>
+withheld (503) until a peer holds the recipient's salt, <code>GET /api/cluster/replica-status</code> lists<br>
+what a host holds, <code>verify_live_replica</code> (new binary) opens a replica with the daemon's own<br>
+checks, and <code>node api/lib/live-replica.js promote &lt;channel&gt; &lt;host-key&gt;</code> is the failover a<br>
+sig-cluster member runs. Without the secret nothing is shipped and the daemon says so at start and<br>
+per channel. Known<br>
+limits: the replica is not re-shipped by the in-channel cluster round (the private state does not<br>
+change there); a peer's public CLI head is not advanced by the driver's deposit/burn/inter-channel<br>
+operations (pre-existing cluster behaviour, 未確認 by run); the validity snapshot is not shipped<br>
+(a public-chain payout after failover needs the validity prover's own state as well).</li>
+<li><strong>C32 daemon-signer rule.</strong> <code>require_daemon_signer(record, controlled)</code> in <code>channel_member.rs</code>,<br>
+called before genesis/join signing in <code>cmd_init</code> and before <code>build_live_settlement_reg_record</code><br>
+freezes the member set; unit tests <code>daemon_signer_rule_tests</code> (4).</li>
+<li><strong>Tests run in this session</strong> (exact lines in the commit message): <code>daemon_signer_rule_tests</code> 4<br>
+passed; <code>hosting/wallet/test/live-replica.test.js</code> 3 passed; late-deposit circuit parse +<br>
+composition tests, <code>retained_pre_receive_tests</code>, <code>late_incoming::tests</code> 6 passed (implementer<br>
+runs); forge suite — see §2.11 addendum once measured. Not run: any devnet, end-to-end, browser or<br>
+public-chain flow of the new lane or of replication; <code>prepare_late_deposit</code> against a real<br>
+producer; the export binary.</li>
+</ul>
+<p><strong>Addendum 2026-11-11 (public-chain rehearsal of <code>bdf2ef4d</code>, anvil 31338).</strong> Measured:</p>
+<ul>
+<li>Gas, <code>467f474d</code> → <code>bdf2ef4d</code> (forge gas report + rehearsal broadcasts): <code>IntmaxRollup</code> and<br>
+<code>ChannelSettlementManager</code> bytecode and per-function gas unchanged; <code>CloseFundingMaterializer</code><br>
+runtime 11,405 → 13,149 B, deployment 2,540,330 → 2,919,408 gas (rehearsal CREATE 2,929,498),<br>
+<code>materializeSignedHead</code> max 262,081 → 266,875, <code>claimLateIncoming</code> max 300,902 → 303,339, views<br>
++22..+44 gas; <code>claimLateDeposit</code> 43,720 min / 159,050 max with the mock adapter (the real<br>
+adapter's verification cost is the late-incoming adapter's, same WHIR profile); one more<br>
+verifier pair per rollup deploy (5,231,171 + 5,406,863 gas). On the rehearsal rollup<br>
+<code>finalize</code> of a 3-block candidate estimates 5,075,700 gas and <code>attestProofData</code> 14,751,171.</li>
+<li>Proving: no <code>*_config.json</code> changed, so every pre-existing circuit is byte-identical; validity<br>
+prover for the 3-block candidate 25.1 s (block chain 22.2 s, validity 2.9 s, peak RSS 17.5 GB);<br>
+<code>export_late_deposit_config</code> 25 s (late-incoming's 102 s); close-family regeneration 400 s,<br>
+20.7 GB RSS; deposit import on the rehearsal 58.8–71.4 s including the 12-confirmation wait.</li>
+<li>Found and fixed: the 2026-11-09 pass-2 gate was reached only in the SIGNING run of a deposit<br>
+import, after phase 1 had consumed the deposit into the live balance, so a refused import left<br>
+the live balance one deposit ahead of every signed head and every later bind failed ("signed<br>
+snapshot settle chain differs from the pending live balance proof"). Now the proposal-only run<br>
+refuses first (<code>refuse_proposal_on_unfinalized_head_backing</code>), <code>flushPublishedHead</code> does not bind<br>
+the public head while the live balance awaits the pending import, the public-chain import route<br>
+answers 409 (+hint) on <code>HEAD BACKING NOT FINALIZED</code>, the E2E retries it, and <code>publishLater</code> logs<br>
+the publisher's diagnosis instead of its banner.</li>
+<li>Found and fixed (2): <code>IntmaxRollup.isFinalizedStateRoot</code> is set only for the root a validity<br>
+candidate ENDS at (and genesis). With several channels interleaving blocks, the publisher's<br>
+candidate (finalized head → producer head) ends at the latest block, so a head whose block sits<br>
+inside the candidate never has its root marked, and the 2026-11-09 gate refused it forever<br>
+(rehearsal: candidates 0→3 and 3→8 left channel 8's block-4 head refused for good). The gate now<br>
+also accepts <code>anchor block ≤ latestFinalizedBlockNumber</code> (the question it asks is whether the<br>
+head's block reached L1). Consequence that remains OPEN: <code>materializeSignedHead</code> and the Manager's<br>
+close path still require <code>isFinalizedStateRoot(kit root)</code>, so an exit kit anchored inside a<br>
+candidate cannot close as is — G16 falls back to the newest head whose root ends a candidate, and<br>
+payments after it roll back. Closing this needs the live service to re-anchor the durable head's<br>
+kit at a candidate-end state after finalization (a new CloseAssetBacking proof over the same<br>
+Balance proof), or the publisher to end a candidate at every asset-moving head. Owner decision.</li>
+<li>Found and fixed (3): the deposit sequencer dropped a deposit the producer had consumed but no<br>
+signed head carried (<code>pending</code> entries below the producer's next index were deleted, and a<br>
+refusal after the producer consumed the leaf was recorded as a permanent error); it now retries<br>
+consumed-but-uncredited deposits in order and treats <code>HEAD BACKING NOT FINALIZED</code> as a wait that<br>
+kicks the publisher. A deposit import retried for the same deposit and block reuses its pre-sign<br>
+operation whatever else changed in the arguments (the RPC endpoint).</li>
+<li>Measured on the rehearsal after the fixes: deposits #2 (channel 8), #4 (channel 7, to the<br>
+first delegate slot) and #5 (channel 7) credited in order once the backing finalized; an inter-channel send<br>
+refused for backing finality completed 74.1 s later; balances A 0.01 / B 0.011 / C 0.005 ETH as<br>
+the E2E expects.</li>
+<li>Not on <code>main</code>: the EIP-7825 finalize gas-limit fix and the cap-enforcing rehearsal proxy live<br>
+on <code>claude/bold-hertz-0f2708</code> (worktree funny-cannon); <code>main</code>'s publisher still sends<br>
+<code>finalize</code>/<code>attestProofData</code> at twice the simulated gas (32.7M / 35.8M here), which a 2^24 cap<br>
+refuses. Sepolia does not enforce the cap today; mainnet does.</li>
+</ul>
+<h3 id="212-changes-of-2026-11-25-no-signature-waits-for-ethereum-late-refunds-chain">2.12 Changes of 2026-11-25 (no signature waits for Ethereum; late refunds chain) </h3>
+<p>Owner decisions of 2026-11-25: a co-signed state is final for the channel when the sig-cluster<br>
+signs it, and nothing waits for the block producer's post (a deposit only raises the channel's<br>
+total; confirming it by a block post is not the channel's concern); the spec names only protocol<br>
+roles (sig-cluster signers, delegates, the block producer, depositors, anyone).</p>
+<ul>
+<li><strong>Signing gate removed</strong> (<code>src/bin/channel_member.rs</code>). The 2026-11-09 gate of §2.10 item C<br>
+(<code>require_durable_head_backing_finalized</code>, its proposal-run twin and the<br>
+<code>HEAD BACKING NOT FINALIZED</code> marker) is gone; <code>SignerExitKitReceipt.backing_root_finalized</code> stays<br>
+only so receipts written in between parse. The wallet no longer waits for "L1 finality" before a<br>
+send, and the 409 <code>backingPending</code> answers, the deposit queue's wait and the burn's staged-block<br>
+release that served the gate are removed. The block producer still publishes after every deposit<br>
+import, debit and burn (<code>wallet-l1.publishLater</code>), so the newest head's backing finalizes and a<br>
+close can use it (G16); a strictly newer head may replace a pending close during the challenge<br>
+window (<code>ChannelSettlementManager.submitCloseIntent</code>, floor 86,400 s).</li>
+<li><strong>Late cursors from any fallen-back head</strong> (<code>src/live_balance_service.rs</code>, snapshot v6). The<br>
+materializer's late cursor is the Balance commitment of the head the channel closed on. Besides<br>
+the current generation and the deposit-import archive (<code>retained_pre_receive</code>), the service now<br>
+keeps the generation every send (debit, burn) and inter-channel receive replaces<br>
+(<code>retained_prior</code>, newest 64), so a close that falls back across such a transition still finds its<br>
+cursor (<code>late_cursor</code>, shared by the late-deposit and late-incoming lanes).</li>
+<li><strong>Late refunds chain</strong> (G23). A claim moves the materializer's cursor to the receipt's next<br>
+commitment. That next cursor (<code>Prepared*::confirmed_checkpoint</code>) had no consumer, so a second<br>
+stranded deposit could not be proved. The daemon command <code>liveAdoptLateDeposit</code> adopts it once<br>
+the claim is final (<code>late_continuations</code>, newest 8; idempotent), the prepare route reads the<br>
+cursor at the <code>finalized</code> block and adopts the matching claimed receipt first, and a deposit<br>
+received here can be claimed from any cursor with its retained salt (<code>retained_deposit_salt</code>).</li>
+<li><strong>Measured</strong> (this change, release builds with <code>authenticated-tail-receive</code>):<br>
+<code>late_deposits_chain_after_close_from_retained_and_continued_cursors</code> (real Balance and<br>
+late-deposit proofs, <code>tests/live_balance_service.rs</code>) passed in 217 s at 16.9 GB peak RSS: the<br>
+pre-burn cursor is found after a burn, deposit #1 (imported, never signed) is proved from its<br>
+pre-receive generation, its continuation is adopted and survives a restart, and deposit #2 (never<br>
+received) is proved from that continuation. <code>retained_pre_receive_tests</code> 2/2 (v5 → v6 migration,<br>
+bounds), <code>live_balance_service::</code> lib tests 12/12, <code>channel_member</code> 103 passed / 1 ignored<br>
+(pre-existing), <code>block_producer_service</code> 3/3, Node 804 tests: 796 pass, 0 fail, 8 skipped.</li>
+<li><strong>Not verified</strong>: a claim of <code>claimLateDeposit</code> on a chain with a real proof (the forge test uses a<br>
+mock verifier); the prepare route's adoption against a chain; any public-chain or browser run of<br>
+the removed wait. A late refund still needs a finalized block after the deposit, so it depends on<br>
+the block producer posting (unchanged by this change).</li>
+</ul>
+<h3 id="appendix-a--code-comments-known-to-be-stale-at-039e9e63">Appendix A — Code comments known to be stale at <code>039e9e63</code> </h3>
+<p>These were found while reconciling this document with the code; the code behaves as this document<br>
+says, the comments do not.</p>
+<ul>
+<li><code>IntmaxRollup.sol:546-549</code> says <code>MAX_CHANNEL_MEMBERS = 8</code> "mirrors" Rust; the Rust value is 1024,<br>
+8 is <code>MAX_SIG_CLUSTER</code>.</li>
+<li><code>IntmaxRollup.sol:310-311</code> says the submission commitment covers the proof hash and length;<br>
+<code>BlobKZGVerifier</code> does not include them.</li>
+<li><code>IntmaxRollup.sol:56-59</code> lists non-binding public inputs as fraud; since the C-1 fix they never<br>
+convict (<code>:2069-2121</code>).</li>
+<li><code>IntmaxRollup.sol:1752-1753</code> says the withdrawal root must equal <code>latestFinalizedStateRoot</code>; any<br>
+finalized root is accepted (<code>:1893-1894</code>).</li>
+<li><code>IntmaxRollup.sol:2000-2004</code> mentions <code>reclaimStake</code>, replaced by <code>releaseBond</code>.</li>
+<li><code>IntmaxRollup.sol:899-901</code> says sub-block data lives in calldata for DA; only headers do.</li>
+<li><code>IntmaxRollup.sol:1358-1359, 1452-1453</code> say registration covers members + delegates; delegates are<br>
+always 0 at registration.</li>
+<li><code>ChannelSettlementManager.sol:1821-1824</code> says the delegate count is bound by strict equality and<br>
+joins are frozen; it is a floor and joins continue.</li>
+<li><code>ChannelSettlementManager.sol:574, 590</code> refer to <code>finalizeClose()</code>; the entry point is<br>
+<code>finalizeCloseGuarded</code>. <code>:169, 782</code> mention IPW2 and terminal-child funding, both retired.</li>
+<li><code>CloseFundingMaterializer.sol:8</code> titles a retired abstract contract in the same file as the live<br>
+materializer.</li>
+<li><code>src/common/channel.rs:213</code>, <code>balance_state.rs:240</code> give <code>member_count</code> as <code>2..=MAX_CHANNEL_MEMBERS</code>;<br>
+the code enforces 2..8. Several docstrings still say "SPHINCS+"; signing is Falcon-512.</li>
+<li><code>balance_state.rs:308-311, 921</code> describe fund import as chaining <code>tx_hash</code> uniformly; the code<br>
+chains <code>tx_leaf</code> and inserts an IMUI leaf. <code>channel.rs:938-940</code> says normal sends keep <code>aux_data</code><br>
+zero; it is <code>tx_leaf</code>.</li>
+<li><code>wallet_core.rs:2964, 3383, 3411</code> cite a <code>pw-submit</code> pre-flight removed by <code>909658b1</code>;<br>
+<code>:3404-3405</code> cite stale line numbers.</li>
+<li><code>small_block_message.rs:6-7</code> shows the IMSB preimage without <code>bp_pk_g</code>; <code>channel.rs:420</code> hashes it.</li>
+<li><code>channel_member.rs:367-372, 438-439</code> describe the pre-receipt fail-closed rule and a "two-state<br>
+import chain", both superseded.</li>
+<li>The burn-funding comment above <code>settlementFunding</code> (<code>hosting/wallet/</code>) says an unsettleable burn<br>
+holds its channel; nothing holds it since <code>5382bebd</code>.</li>
+<li><code>src/common/block.rs:36-38</code> calls the channel id "5-byte"; it is u32.</li>
+</ul>
+
+      </div>
+      
+      
+    
+    
+    
+    <script type="module">
+// A page can carry the script twice: the first one renders, and the others
+// have nothing to add. The report is asked for as one of the page's own: a
+// page has each of its elements by its id, and one with that id would keep
+// the script from rendering.
+if (!Object.prototype.hasOwnProperty.call(window, '__crossnoteMermaidExport')) {
+  await render()
+}
+
+async function render() {
+// A PDF export has its diagrams drawn before Reveal starts, and its pages laid
+// out around them: the script that starts Reveal waits for
+// window.__crossnoteDiagramsDrawn (buildPresentationInitScript). Nothing is
+// waited for before the diagrams are drawn then, and the slides are not laid
+// out again after. The page is told that the script is through with its
+// diagrams on every way out of this function: where it is not told, the
+// presentation of the page never starts.
+const beforeReveal = typeof window.__crossnoteDiagramsDrawn === 'function'
+// Page load and data-processed did not imply that Mermaid's layout is complete.
+window.__crossnoteMermaidExport = { status: 'pending' }
+try {
+// Disable the load listener before an external module can yield control.
+mermaid.startOnLoad = false
+// TODO: If ZenUML gets integrated into mermaid in the future,
+//      we can remove the following lines.
+
+
+var MERMAID_CONFIG = ({"startOnLoad":false});
+if (typeof MERMAID_CONFIG !== 'undefined') {
+  MERMAID_CONFIG.startOnLoad = false
+  MERMAID_CONFIG.cloneCssStyles = false
+  MERMAID_CONFIG.theme = MERMAID_CONFIG.theme || "default"
+}
+
+/**
+ * Show the diagram's element in the top layer, for Mermaid to measure in, and
+ * return what puts it back.
+ *
+ * A slide Reveal has not loaded is not displayed; it is displayed, invisibly,
+ * for as long as the diagram is rendered in it. Without a top layer the scale
+ * of the slides reaches the diagram, as before.
+ */
+function showInTopLayer(diagram) {
+  // Styles are written and removed as attributes, not through the style
+  // object of an element: Chromium brings an empty style attribute back where
+  // a style written through the style object of an element that had no style
+  // attribute is removed.
+  const cssText = diagram.getAttribute('style')
+  const shown = []
+  for (let el = diagram; el && el !== document.body; el = el.parentElement) {
+    if (getComputedStyle(el).display === 'none') {
+      const styleText = el.getAttribute('style')
+      shown.push([el, styleText, el.style.visibility])
+      el.setAttribute('style', (styleText ? styleText + '; ' : '') + 'display: block; visibility: hidden')
+    }
+  }
+  const style = getComputedStyle(diagram)
+  const width = diagram.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
+  diagram.setAttribute('popover', 'manual')
+  // The top layer gives the element a border and a padding of its own and no
+  // width, and a minimum and maximum in percent of the window: it is as wide
+  // as it is in its slide, and not shown.
+  const styleText = diagram.getAttribute('style')
+  diagram.setAttribute('style', (styleText ? styleText + '; ' : '') + 'border: 0; padding: 0; width: ' + width + 'px; min-width: 0; max-width: none; visibility: hidden')
+  let inTopLayer = false
+  try {
+    diagram.showPopover()
+    inTopLayer = diagram.matches(':popover-open')
+  } catch (error) {
+    // No top layer here.
+  }
+  if (!inTopLayer) {
+    diagram.removeAttribute('popover')
+  }
+  return function () {
+    for (const [el, styleText, visibility] of shown) {
+      // reveal.js sets the display of a slide it enters or leaves, and never
+      // its visibility. Where it has had the slide since, the display is
+      // left to it.
+      if (el.style.display === 'block' && !el.classList.contains('present')) {
+        if (styleText) {
+          el.setAttribute('style', styleText)
+        } else {
+          el.removeAttribute('style')
+        }
+      } else {
+        el.style.visibility = visibility
+      }
+    }
+    diagram.removeAttribute('popover')
+    if (cssText) {
+      diagram.setAttribute('style', cssText)
+    } else {
+      diagram.removeAttribute('style')
+    }
+  }
+}
+
+mermaid.initialize(MERMAID_CONFIG || {})
+// Only reveal.js is waited for and laid out again: a page that has something
+// else under the name Reveal is not a presentation.
+const reveal = typeof Reveal !== 'undefined' && typeof Reveal.isReady === 'function' ? Reveal : null
+const slides = reveal ? document.querySelector('.reveal .slides') : null
+// Reveal scales the slides it has laid out, and Mermaid measures a diagram in
+// its element, so that in that scale no label is wrapped (crossnote#575). In a
+// presentation the element of each diagram is shown in the top layer for its
+// rendering, where the scale does not reach it, as wide as it is in its slide;
+// it is done with once Reveal has laid the slides out.
+const inSlides = !!slides
+if (inSlides && !beforeReveal) {
+  await new Promise(function (resolve) {
+    if (reveal.isReady()) {
+      resolve()
+    } else {
+      reveal.addEventListener('ready', resolve)
+    }
+  })
+}
+const diagrams = Array.from(document.querySelectorAll('div.mermaid'))
+// Mermaid gives the diagrams of one run ids that differ. A run per diagram
+// would give them all the same id where ids are deterministic, and a diagram
+// takes the place of the one that has its id.
+const groups = MERMAID_CONFIG && MERMAID_CONFIG.deterministicIds ? [diagrams] : diagrams.map(function (diagram) {
+  return [diagram]
+})
+let failure = null
+let rendered = false
+try {
+  for (const group of groups) {
+    const restore = []
+    try {
+      if (inSlides) {
+        for (const diagram of group) {
+          restore.push(showInTopLayer(diagram))
+        }
+      }
+      await mermaid.run({ nodes: group })
+      rendered = true
+    } catch (error) {
+      failure = failure || error
+    } finally {
+      for (const undo of restore) {
+        undo()
+      }
+    }
+  }
+} finally {
+  // Reveal centers a slide from the height of its content, which the diagrams
+  // have changed.
+  if (inSlides && rendered && !beforeReveal) {
+    reveal.layout()
+  }
+}
+if (failure) {
+  throw failure
+}
+window.__crossnoteMermaidExport = { status: 'complete' }
+} catch (error) {
+  window.__crossnoteMermaidExport = {
+    status: 'error',
+    message: String(error && error.message || error)
+  }
+  console.error(error)
+} finally {
+  if (beforeReveal) {
+    window.__crossnoteDiagramsDrawn()
+  }
+}
+}
+</script>
+    
+    
+    
+  
+    </body></html>
